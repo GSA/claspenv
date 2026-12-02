@@ -7,7 +7,7 @@
     "claspenv": "dist/src/main.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "check": "tsc --noEmit",
     "format": "biome check --write --linter-enabled=false",
     "lint": "biome check",
