@@ -1,6 +1,7 @@
 # TypeScript Conventions
 
 ## Code Style
+
 - Use 2-space indentation
 - Prefer `const` over `let`, do not use `var`
 - Always use explicit return types for functions
@@ -13,6 +14,7 @@
 - Use eslint to look for code quality issues
 
 ## Naming Conventions
+
 - Use PascalCase for class names
 - Use camelCase for variables and functions
 - Use UPPER_CASE for constants
@@ -21,6 +23,7 @@
 - Avoid generic names like `data`, `value`, `item` unless contextually clear
 
 ## Testing
+
 - Use Jest as the testing framework
 - Write unit tests for all possible pure and utility functions
 - Mock external dependencies in tests
@@ -45,5 +48,6 @@
 - Aim for 80%+ code coverage
 
 ## Dependencies
+
 - Prefer native TypeScript features over external libraries
 - Use `npm` for package management

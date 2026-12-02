@@ -196,13 +196,13 @@ Edit `.claspenv.config.json` to set your script IDs for each environment:
 ```json
 {
   "dev": {
-    "script_id" : "your-dev-script-id"
+    "script_id": "your-dev-script-id"
   },
   "stage": {
-    "script_id" : "your-stage-script-id"
+    "script_id": "your-stage-script-id"
   },
   "prod": {
-    "script_id" : "your-prod-script-id"
+    "script_id": "your-prod-script-id"
   }
 }
 ```

@@ -19,15 +19,15 @@ tooling configuration in the repository.
 ## Pinned Versions (`overrides` in package.json)
 
 The `overrides` block exists because several transitive dependencies of our
-dev tooling had vulnerabilities for which the *parent* packages (jest,
+dev tooling had vulnerabilities for which the _parent_ packages (jest,
 typescript-eslint) had not yet published patched releases. We pin the patched
 leaf versions directly instead of waiting or downgrading parents.
 
-| Override | Version | Advisory | Why an override (not a normal upgrade) |
-| --- | --- | --- | --- |
-| `glob` (under `@jest/reporters`, `jest-config`, `jest-runtime`) | 14.0.6 | [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) / CVE-2026-118773 — AbortSignal cancellation bypass (fixed in 14.0.2) | jest's `@jest/*` packages declare `glob@^13`, which is still vulnerable; glob 14 is the first patched line. jest only calls `glob.sync(pattern, { windowsPathsNoEscape })`, a stable API across v10–v14, and glob 14 still ships a CJS build. |
-| `minimatch` (under `@typescript-eslint/typescript-estree`) | 11.0.8 | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) / CVE-2026-118764 — glob-parts amplification DoS (fixed in 11.0.1) | typescript-estree declares `minimatch@^10`, still vulnerable. minimatch 11 remains CJS-compatible and typescript-estree only calls `minimatch(path, pattern, { dot: true })`. |
-| `minimatch` (under `test-exclude`) | 11.0.8 | same as above | jest 30.5's coverage chain (babel-plugin-istanbul → test-exclude) declares `minimatch@^10`, still vulnerable. test-exclude only calls `minimatch(path, pattern, opts)`. |
+| Override                                                        | Version | Advisory                                                                                                                                       | Why an override (not a normal upgrade)                                                                                                                                                                                                        |
+| --------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `glob` (under `@jest/reporters`, `jest-config`, `jest-runtime`) | 14.0.6  | [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) / CVE-2026-118773 — AbortSignal cancellation bypass (fixed in 14.0.2) | jest's `@jest/*` packages declare `glob@^13`, which is still vulnerable; glob 14 is the first patched line. jest only calls `glob.sync(pattern, { windowsPathsNoEscape })`, a stable API across v10–v14, and glob 14 still ships a CJS build. |
+| `minimatch` (under `@typescript-eslint/typescript-estree`)      | 11.0.8  | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) / CVE-2026-118764 — glob-parts amplification DoS (fixed in 11.0.1)    | typescript-estree declares `minimatch@^10`, still vulnerable. minimatch 11 remains CJS-compatible and typescript-estree only calls `minimatch(path, pattern, { dot: true })`.                                                                 |
+| `minimatch` (under `test-exclude`)                              | 11.0.8  | same as above                                                                                                                                  | jest 30.5's coverage chain (babel-plugin-istanbul → test-exclude) declares `minimatch@^10`, still vulnerable. test-exclude only calls `minimatch(path, pattern, opts)`.                                                                       |
 
 Other relevant bumps handled by normal dependency ranges (no override needed):
 
@@ -48,7 +48,7 @@ patched lines themselves. Re-check with `npm ls glob minimatch` and
 
 ### Why not `npm audit fix --force`?
 
-`npm audit fix --force` is known to *increase* the vulnerability count in this
+`npm audit fix --force` is known to _increase_ the vulnerability count in this
 project. The npm advisory database records the "fix" for several jest and
 typescript-eslint advisories as **downgrades** (e.g. `jest@25.1.0`,
 `ts-jest@25.5.1`, `@typescript-eslint/*@6.15.0`) — versions from before the
