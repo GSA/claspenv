@@ -1,6 +1,10 @@
+import assert from 'node:assert/strict';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { describe, it } from 'node:test';
+
+export { assert, describe, it };
 
 /**
  * Allow a caller to use an empty temporary directory
