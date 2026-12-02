@@ -33,5 +33,5 @@
     "target": "ES2022",
     "useUnknownInCatchVariables": true
   },
-  "include": ["src"],
+  "include": ["src", "tests"]
 }
