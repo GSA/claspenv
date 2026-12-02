@@ -34,5 +34,5 @@
     "types": ["node"],
     "useUnknownInCatchVariables": true
   },
-  "include": ["src", "tests"]
+  "include": ["src"]
 }
