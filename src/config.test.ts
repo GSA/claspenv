@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { loadConfig, saveConfig } from '../src/config.ts';
-import type { ClaspenvConfig } from '../src/types.ts';
-import { useTempDir, useTempFile } from './helpers.ts';
+import { loadConfig, saveConfig } from './config.ts';
+import { useTempDir, useTempFile } from './tests.ts';
+import type { ClaspenvConfig } from './types.ts';
 
 describe('config', () => {
   describe('loadConfig', () => {
