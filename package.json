@@ -2,9 +2,9 @@
   "name": "claspenv-cli",
   "version": "0.1.2",
   "description": "A command-line utility for managing Google Apps Script Project environments",
-  "main": "dist/src/main.js",
+  "main": "dist/cli.js",
   "bin": {
-    "claspenv": "dist/src/main.js"
+    "claspenv": "dist/cli.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

@@ -3,6 +3,7 @@
   "compilerOptions": {
     "declaration": false,
     "declarationMap": false,
+    "rootDir": "./src",
     "sourceMap": false
   },
   "exclude": ["src/**/*.test.ts", "src/tests.ts"]
