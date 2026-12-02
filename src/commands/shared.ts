@@ -22,6 +22,12 @@ export function scopeCommands(
     description,
     [...ENVIRONMENTS].sort().reduce<CommandTree>((p, env) => {
       p[env] = build(env, (run) => {
+        if (!context.isClaspenvProject()) {
+          throw new OperationalError(
+            'No claspenv configuration files were found',
+          );
+        }
+
         const config = loadConfig(context.paths.claspenvConfig)[env];
 
         if (!config) {
