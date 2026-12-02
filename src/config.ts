@@ -65,7 +65,7 @@ export function saveConfig(file: string, config: ClaspenvConfig): void {
   }
 
   try {
-    fs.writeFileSync(file, JSON.stringify(stored, null, 2));
+    fs.writeFileSync(file, `${JSON.stringify(stored, null, 2)}\n`);
   } catch (cause) {
     throw new Error(`Could not write configuration to ${file}`, { cause });
   }
