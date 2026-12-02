@@ -5,6 +5,7 @@ import {
   type Environment,
   type EnvironmentConfig,
 } from './types.ts';
+import { isRecord } from './utils.ts';
 
 /**
  * Report whether a value is a named environment
@@ -20,18 +21,6 @@ function isEnvironmentConfig(input: unknown): input is EnvironmentConfig {
   return (
     isRecord(input) && (input as EnvironmentConfig).script_id !== undefined
   );
-}
-
-/**
- * Report whether a value is a record type
- */
-function isRecord(input: unknown): input is Record<string, unknown> {
-  if (typeof input !== 'object' || input === null) {
-    return false;
-  }
-
-  const prototype: unknown = Object.getPrototypeOf(input);
-  return prototype === Object.prototype || prototype === null;
 }
 
 /**
