@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { run } from 'larkspur';
 import commands from './commands/all.ts';
 import { VERSION } from './version.ts';
