@@ -1,3 +1,7 @@
+// The fixed name of the deployment used by claspenv
+export const DEPLOYMENT = 'claspenv-active';
+
+// The names of all supported environments
 export const ENVIRONMENTS = ['dev', 'local', 'stage', 'prod'] as const;
 
 /**
