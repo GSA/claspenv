@@ -12,27 +12,33 @@ export { assert, describe, it };
  * Mock the clasp CLI
  */
 export function mockClasp<T>(
-  command: string | readonly string[],
-  source: string,
+  commands: Readonly<Record<string, string>>,
   use: () => T | Promise<T>,
 ): Promise<T> {
   return useTempDir(async (root): Promise<T> => {
     const entryPoint = join(root, 'mock-clasp.mjs');
     const url = pathToFileURL(entryPoint).href;
 
-    const commands = typeof command === 'string' ? [command] : command;
+    const fixtures = new Map<string, string>();
+
+    for (const [command, source] of Object.entries(commands)) {
+      const filename = `command-${fixtures.size}.mjs`;
+      await writeFile(join(root, filename), source);
+
+      fixtures.set(command, filename);
+    }
 
     await writeFile(
       entryPoint,
       `
 import { ok as validateCommand } from 'node:assert/strict';
 
-validateCommand(
-  ${JSON.stringify(commands)}.includes(process.argv[2]),
-  'Unexpected clasp command: ' + process.argv[2],
-);
+const fixtures = new Map(${JSON.stringify([...fixtures])});
+const command = process.argv[2];
+const filename = fixtures.get(command);
+validateCommand(filename, 'Unexpected clasp command: ' + command);
 
-${source}
+await import('./' + filename);
       `,
     );
 
