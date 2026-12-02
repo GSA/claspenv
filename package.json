@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build": "tsc",
+    "format": "biome check --write --linter-enabled=false",
+    "lint": "biome check",
     "prepublishOnly": "npm run build",
     "dev": "node bin/claspenv",
     "test": "node --test 'tests/*.test.ts'"
