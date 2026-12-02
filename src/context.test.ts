@@ -1,7 +1,9 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { saveConfig } from './config.ts';
 import { buildContext } from './context.ts';
 import { assert, describe, it, useTempDir } from './tests.ts';
+import type { ClaspenvConfig } from './types.ts';
 
 describe('context', () => {
   describe('buildContext', () => {
@@ -40,6 +42,36 @@ describe('context', () => {
           assert(context.isClaspenvProject());
         });
       });
+    });
+
+    describe('.loadConfig', () => {
+      it('loads the core config without a local config file', () =>
+        useTempDir((cwd) => {
+          const context = buildContext({ cwd });
+          const core: ClaspenvConfig = { dev: { script_id: 'core-dev' } };
+
+          saveConfig(context.paths.claspenvConfig, core);
+          assert.deepEqual(context.loadConfig(), core);
+        }));
+
+      it('merges the local environment into the core config', () =>
+        useTempDir((cwd) => {
+          const context = buildContext({ cwd });
+
+          const core: ClaspenvConfig = {
+            dev: { script_id: 'core-dev' },
+            prod: { script_id: 'core-prod' },
+          };
+
+          const local: ClaspenvConfig = {
+            local: { script_id: 'local-script' },
+          };
+
+          saveConfig(context.paths.claspenvConfig, core);
+          saveConfig(context.paths.localClaspenvConfig, local);
+
+          assert.deepEqual(context.loadConfig(), { ...core, ...local });
+        }));
     });
   });
 });

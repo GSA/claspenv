@@ -1,5 +1,7 @@
 import fs from 'node:fs';
+import { loadConfig } from './config.ts';
 import { buildFilePaths, type Paths } from './paths.ts';
+import type { ClaspenvConfig } from './types.ts';
 
 /**
  * Build an execution context
@@ -27,5 +29,17 @@ export class Context {
     return [paths.claspenvConfig, paths.localClaspenvConfig].some((p) =>
       fs.existsSync(p),
     );
+  }
+
+  /**
+   * Load configuration for all environments
+   */
+  loadConfig(): ClaspenvConfig {
+    const { paths } = this;
+
+    return {
+      ...loadConfig(paths.claspenvConfig),
+      ...loadConfig(paths.localClaspenvConfig, {}),
+    };
   }
 }
