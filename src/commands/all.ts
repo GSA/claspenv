@@ -1,0 +1,16 @@
+import C from 'larkspur';
+import deploy from './deploy.ts';
+import init from './init.ts';
+import initLocal from './init-local.ts';
+import open from './open.ts';
+import pull from './pull.ts';
+import push from './push.ts';
+
+export default C.tree({
+  deploy,
+  init,
+  'init-local': initLocal,
+  open,
+  pull,
+  push,
+});
