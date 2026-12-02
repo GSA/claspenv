@@ -12,6 +12,7 @@ export { assert, describe, it };
  * Mock the clasp CLI
  */
 export function mockClasp<T>(
+  command: string | readonly string[],
   source: string,
   use: () => T | Promise<T>,
 ): Promise<T> {
@@ -19,7 +20,21 @@ export function mockClasp<T>(
     const entryPoint = join(root, 'mock-clasp.mjs');
     const url = pathToFileURL(entryPoint).href;
 
-    await writeFile(entryPoint, source);
+    const commands = typeof command === 'string' ? [command] : command;
+
+    await writeFile(
+      entryPoint,
+      `
+import { ok as validateCommand } from 'node:assert/strict';
+
+validateCommand(
+  ${JSON.stringify(commands)}.includes(process.argv[2]),
+  'Unexpected clasp command: ' + process.argv[2],
+);
+
+${source}
+      `,
+    );
 
     const hook = registerHooks({
       resolve(specifier, context, nextResolve) {
