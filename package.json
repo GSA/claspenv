@@ -20,6 +20,7 @@
     "deployment"
   ],
   "author": "Anthony Peluso",
+  "type": "module",
   "engines": {
     "node": ">=22.0.0"
   },
