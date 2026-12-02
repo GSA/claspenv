@@ -5,7 +5,6 @@ import C, {
   OperationalError,
 } from 'larkspur';
 import { withScriptID } from '../clasp/config.ts';
-import { loadConfig } from '../config.ts';
 import { buildContext } from '../context.ts';
 import { ENVIRONMENTS, type Environment } from '../types.ts';
 
@@ -28,7 +27,7 @@ export function scopeCommands(
           );
         }
 
-        const config = loadConfig(context.paths.claspenvConfig)[env];
+        const config = context.loadConfig()[env];
 
         if (!config) {
           throw new OperationalError(
