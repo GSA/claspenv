@@ -1,53 +1,25 @@
-# TypeScript Conventions
+# Working on claspenv
 
-## Code Style
+claspenv is a TypeScript CLI for managing Google Apps Script project environments with Clasp. Source and colocated tests live in `src/`.
 
-- Use 2-space indentation
-- Prefer `const` over `let`, do not use `var`
-- Always use explicit return types for functions
-- Always import instead of require for modules
-- Prefer arrow functions over function expressions
-- Prefer arrow functions for callbacks and event handlers
-- Use `//` for single-line and multi-line comments
-- Prefer `===` over `==` and `!==` over `!=`
-- Use prettier to format code automatically
-- Use eslint to look for code quality issues
+## Tooling
 
-## Naming Conventions
+- Use npm and keep `package-lock.json` in sync with dependency changes. Prefer Node built-ins for small utilities.
+- Use Node 26 for development, as specified in `.node-version`. The package currently declares Node `>=22.0.0` as its runtime minimum.
+- Use `npm run format` to format and organize imports with Biome, `npm run lint` to check with Biome, and `npm run check` to type-check without emitting files.
+- Use `npm run build` to compile with TypeScript into `dist/`. The `prepublishOnly` script runs the build.
 
-- Use PascalCase for class names
-- Use camelCase for variables and functions
-- Use UPPER_CASE for constants
-- Prefix boolean variables with `is`, `has`, or `should`
-- Use descriptive names; avoid abbreviations
-- Avoid generic names like `data`, `value`, `item` unless contextually clear
+## TypeScript conventions
+
+- Use ESM and include the `.ts` extension on relative TypeScript imports and exports. The compiler rewrites those extensions for the JavaScript build.
+- Mark type-only imports with `type`. Use erasable TypeScript syntax so Node can run the source tests directly.
+- Follow Biome's formatting with two-space indentation and single quotes. Prefer `const`, strict equality, and descriptive names.
+- Prefer named function declarations at module scope and arrow functions for callbacks. Specify return types for production functions and let TypeScript infer test callback return types.
+- Use PascalCase for classes and types, camelCase for variables and functions, and UPPER_CASE for named constants. Use prefixes such as `is`, `has`, and `should` for boolean variables.
 
 ## Testing
 
-- Use Jest as the testing framework
-- Write unit tests for all possible pure and utility functions
-- Mock external dependencies in tests
-- Use `describe` and `it` blocks for test organization
-- Use `beforeEach` and `afterEach` for test setup and teardown
-- Use `expect` for assertions
-- Use `toEqual` for object comparison
-- Use `toHaveBeenCalledTimes` for testing function calls
-- Use `toHaveBeenCalledWith` or `toBeCalledWith` for testing function arguments
-- Use `toBe` for primitive comparisons
-- Use `toBeTruthy` and `toBeFalsy` for boolean checks
-- Use `jest.mock` for mocking modules
-- Use `jest.fn` for mocking functions
-- Use `mockImplementation` for mocking function behavior
-- Use `mockRestore` to restore original function
-- Use `toThrow` for testing for errors
-- Use `toThrowError` for testing for errors with specific messages
-- Use `spyOn` for testing function calls
-- Use mock of `process.exit` to test when `process.exit` is explicitly called and with what code
-- Do not directly evaluate `expect(true)` in tests
-- Do not create placeholder tests
-- Aim for 80%+ code coverage
-
-## Dependencies
-
-- Prefer native TypeScript features over external libraries
-- Use `npm` for package management
+- Run `npm test` to execute colocated `*.test.ts` files with Node's native test runner. Import `assert`, `describe`, and `it` from `src/tests.ts` using the appropriate relative path.
+- Use `useTempDir` or `useTempFile` for filesystem fixtures. Pass the temporary root to `buildContext({ cwd: root })` when a test needs a project context.
+- Use `mockClasp({ command: source }, callback)` for Clasp invocations. Supply a separate JavaScript fixture for each command the test expects. Await or return the helper's promise and keep calls serial within a test process because the resolver hook is process-wide.
+- Cover meaningful success and failure cases, including cleanup or restoration when an operation changes files temporarily.
