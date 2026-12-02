@@ -10,8 +10,7 @@
     "build": "tsc",
     "prepublishOnly": "npm run build",
     "dev": "node bin/claspenv",
-    "test": "jest",
-    "test:watch": "jest --watch"
+    "test": "node --test 'tests/*.test.ts'"
   },
   "keywords": [
     "clasp",
