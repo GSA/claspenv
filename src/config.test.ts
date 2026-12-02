@@ -14,7 +14,11 @@ describe('config', () => {
         };
 
         saveConfig(file, config);
-        assert.deepEqual(loadConfig(file), config);
+
+        assert.deepEqual(
+          loadConfig(file, { prod: { script_id: 'fallback' } }),
+          config,
+        );
       }));
 
     it('omits unknown environments or fields', () =>
@@ -33,20 +37,34 @@ describe('config', () => {
         });
       }));
 
-    it('throws an error when a config cannot be loaded', () =>
+    it('throws when the file is missing and no fallback is provided', () =>
       useTempDir((dir) => {
-        assert.throws(() => loadConfig(path.join(dir, 'config.json')));
+        const file = path.join(dir, 'config.json');
+
+        assert.throws(() => loadConfig(file), {
+          message: `Could not load configuration from ${file}`,
+        });
       }));
 
-    it('throws an error when the stored config is invalid', () => {
+    it('returns the provided fallback when the file is missing', () =>
+      useTempDir((dir) => {
+        const fallback: ClaspenvConfig = { dev: { script_id: 'fallback' } };
+
+        assert.deepEqual(
+          loadConfig(path.join(dir, 'config.json'), fallback),
+          fallback,
+        );
+      }));
+
+    it('throws on invalid JSON even when a fallback is provided', () =>
       useTempFile((file) => {
         fs.writeFileSync(file, '{');
 
-        assert.throws(() => {
-          loadConfig(file);
-        });
-      });
-    });
+        assert.throws(
+          () => loadConfig(file, { dev: { script_id: 'fallback' } }),
+          /Could not parse configuration/,
+        );
+      }));
   });
 
   describe('saveConfig', () => {

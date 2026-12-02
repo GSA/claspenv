@@ -26,13 +26,27 @@ function isEnvironmentConfig(input: unknown): input is EnvironmentConfig {
 /**
  * Load a configuration from a file
  */
-export function loadConfig(file: string): ClaspenvConfig {
+export function loadConfig(
+  file: string,
+  fallback?: ClaspenvConfig,
+): ClaspenvConfig {
+  let text: string;
   let parsed: unknown;
 
   try {
-    parsed = JSON.parse(fs.readFileSync(file, 'utf-8'));
+    text = fs.readFileSync(file, 'utf-8');
   } catch (cause) {
+    if (fallback) {
+      return fallback;
+    }
+
     throw new Error(`Could not load configuration from ${file}`, { cause });
+  }
+
+  try {
+    parsed = JSON.parse(text);
+  } catch (cause) {
+    throw new Error(`Could not parse configuration: ${text}`, { cause });
   }
 
   if (!isRecord(parsed)) {
