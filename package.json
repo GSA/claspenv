@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc",
     "prepublishOnly": "npm run build",
-    "dev": "ts-node src/main.ts",
+    "dev": "node src/main.ts",
     "test": "jest",
     "test:watch": "jest --watch"
   },
