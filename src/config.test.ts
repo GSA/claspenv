@@ -42,7 +42,7 @@ describe('config', () => {
         const file = path.join(dir, 'config.json');
 
         assert.throws(() => loadConfig(file), {
-          message: `Could not load configuration from ${file}`,
+          message: `Could not load configuration file at ${file}`,
         });
       }));
 

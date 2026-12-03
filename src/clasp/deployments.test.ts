@@ -50,7 +50,7 @@ describe('clasp/deployments', () => {
     it('throws when the environment has no active deployment', () =>
       mockClasp({ 'list-deployments': listDeploymentsSource('Test') }, () => {
         assert.throws(() => openActiveDeployment('dev'), {
-          message: 'No active deployment found for the dev environment',
+          message: 'No active deployment was found for dev',
         });
       }));
   });
