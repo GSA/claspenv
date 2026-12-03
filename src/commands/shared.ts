@@ -17,12 +17,12 @@ export function scopeCommands(
   description: string,
   build: (env: Environment, run: (action: () => void) => void) => Command,
 ): CommandGroup {
-  const context = buildContext();
-
   return C.group(
     description,
     [...ENVIRONMENTS].sort().reduce<CommandTree>((p, env) => {
       p[env] = build(env, (run) => {
+        const context = buildContext();
+
         if (!context.isClaspenvProject()) {
           throw new OperationalError(
             'No claspenv configuration files were found',
