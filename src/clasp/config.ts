@@ -17,13 +17,9 @@ function isClaspConfig(input: unknown): input is ClaspConfig {
 }
 
 /**
- * Run a block of code with an overridden script ID
+ * Read a clasp config
  */
-export function withScriptID(
-  context: Context,
-  override: string,
-  action: () => void,
-): void {
+function readClaspConfig(context: Context): ClaspConfig {
   const clasp = context.paths.claspConfig;
   const config = JSON.parse(fs.readFileSync(clasp, 'utf8'));
 
@@ -31,11 +27,34 @@ export function withScriptID(
     throw new Error(`Invalid clasp config: ${clasp}`);
   }
 
+  return config;
+}
+
+/**
+ * Get the current script ID from the clasp config
+ */
+export function getScriptID(context: Context): string {
+  return readClaspConfig(context).scriptId;
+}
+
+/**
+ * Run a block of code with an overridden script ID
+ */
+export function withScriptID(
+  context: Context,
+  override: string,
+  action: () => void,
+): void {
+  const config = readClaspConfig(context);
   const original = config.scriptId;
 
   const changeID = (id: string): void => {
     config.scriptId = id;
-    fs.writeFileSync(clasp, `${JSON.stringify(config, null, 2)}\n`);
+
+    fs.writeFileSync(
+      context.paths.claspConfig,
+      `${JSON.stringify(config, null, 2)}\n`,
+    );
   };
 
   try {

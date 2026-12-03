@@ -1,13 +1,24 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildContext } from '../context.ts';
 import { assert, describe, it, useTempDir } from '../tests.ts';
-import { type ClaspConfig, withScriptID } from './config.ts';
+import { type ClaspConfig, getScriptID, withScriptID } from './config.ts';
 
 function readClaspConfig(configPath: string): ClaspConfig {
   return JSON.parse(readFileSync(configPath, 'utf8')) as ClaspConfig;
 }
 
 describe('clasp/config', () => {
+  describe('getScriptID', () => {
+    it('reads the script ID from the clasp config', () =>
+      useTempDir((cwd) => {
+        const context = buildContext({ cwd });
+        const config: ClaspConfig = { scriptId: 'test-script' };
+
+        writeFileSync(context.paths.claspConfig, JSON.stringify(config));
+        assert.equal(getScriptID(context), 'test-script');
+      }));
+  });
+
   describe('withScriptID', () => {
     it('rejects a config without a script ID', () =>
       useTempDir((root) => {
