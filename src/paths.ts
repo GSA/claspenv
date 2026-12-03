@@ -16,6 +16,11 @@ export const FILES: Paths = {
 };
 
 /**
+ * The name of a known file
+ */
+export type FileName = keyof Paths;
+
+/**
  * Build paths to all known files relative to a root directory
  */
 export function buildFilePaths(rootDir: string): Paths {
