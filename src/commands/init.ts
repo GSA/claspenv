@@ -18,7 +18,7 @@ export default C('Initialize a claspenv project', async () => {
 
   console.log('Enter the script ID for each environment:\n');
 
-  for (const env of [...CORE_ENVIRONMENTS].sort()) {
+  for (const env of CORE_ENVIRONMENTS) {
     config[env] = {
       script_id: await promptUser(`${env}: `),
     };
