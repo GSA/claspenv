@@ -28,7 +28,7 @@ export function testCommand(
 ): void {
   const run: CommandTester = (...args) => testLarkspurCommand(command, args);
 
-  describe(name, () => {
+  describe(`commands/${name}`, () => {
     defineTests((description, use) => {
       it(description, () =>
         useTempDir(async (cwd): Promise<void> => {
