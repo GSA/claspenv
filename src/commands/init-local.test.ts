@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import { join } from 'node:path';
+import { loadConfig } from '../config.ts';
 import { FILES } from '../paths.ts';
 import { testCommand } from '../tests/commands.ts';
 import { assert } from '../tests.ts';
+import type { ClaspenvConfig } from '../types.ts';
 import initLocal from './init-local.ts';
 
 testCommand(initLocal, 'init-local', (it) => {
@@ -17,7 +19,7 @@ testCommand(initLocal, 'init-local', (it) => {
     assert.equal(result.error, undefined);
     assert(result.stdout.includes(config));
 
-    assert.deepEqual(JSON.parse(fs.readFileSync(configPath, 'utf8')), {
+    assert.deepEqual<ClaspenvConfig>(loadConfig(configPath), {
       local: { script_id: 'local-script' },
     });
   });
@@ -30,7 +32,7 @@ testCommand(initLocal, 'init-local', (it) => {
 
     assert.equal(result.error, undefined);
 
-    assert.deepEqual(JSON.parse(fs.readFileSync(configPath, 'utf8')), {
+    assert.deepEqual<ClaspenvConfig>(loadConfig(configPath), {
       local: { script_id: 'new-script' },
     });
   });
