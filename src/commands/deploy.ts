@@ -11,10 +11,10 @@ export default scopeCommands('Deploy to an environment', (env, run) =>
   C(
     `Deploy to ${env}`,
     {
-      'push-before': C.flag('boolean', 'Push before deploying', {
+      'open-after': C.flag('boolean', 'Open the application after deploying', {
         default: false,
       }),
-      'open-after': C.flag('boolean', 'Open the application after deploying', {
+      'push-before': C.flag('boolean', 'Push before deploying', {
         default: false,
       }),
     },
