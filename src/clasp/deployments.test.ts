@@ -37,8 +37,9 @@ describe('clasp/deployments', () => {
 
   describe('openDeployment', () => {
     it('opens the requested web app', () =>
-      mockClasp({ 'open-web-app': '' }, () => {
+      mockClasp({ 'open-web-app': '' }, (checkArgs) => {
         openDeployment('test-id');
+        assert.deepEqual(checkArgs('open-web-app'), ['test-id']);
       }));
   });
 });
