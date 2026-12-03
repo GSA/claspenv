@@ -34,6 +34,14 @@
     "@types/node": "^22.0.0",
     "typescript": "^5.3.3"
   },
+  "peerDependencies": {
+    "@google/clasp": "3.x"
+  },
+  "peerDependenciesMeta": {
+    "@google/clasp": {
+      "optional": true
+    }
+  },
   "files": [
     "dist/**/*.js"
   ]
