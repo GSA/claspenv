@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { saveConfig } from './config.ts';
 import { buildContext } from './context.ts';
+import type { File } from './paths.ts';
 import { assert, describe, it, useTempDir } from './tests.ts';
 import type { ClaspenvConfig } from './types.ts';
 
@@ -32,6 +33,20 @@ describe('context', () => {
   });
 
   describe('Context', () => {
+    describe('.file', () => {
+      it('exposes the name and path to a file', () => {
+        assert.deepEqual<File>(
+          buildContext({ cwd: '/alfa' }).file('claspConfig'),
+          { name: 'claspConfig', path: '/alfa/.clasp.json' },
+        );
+
+        assert.deepEqual<File>(
+          buildContext({ cwd: '/bravo' }).file('claspenvConfig'),
+          { name: 'claspenvConfig', path: '/bravo/.claspenv.config.json' },
+        );
+      });
+    });
+
     describe('.isClaspenvProject', () => {
       it('returns false when no files are present', () =>
         useTempDir((root) => {

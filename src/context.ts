@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import { loadConfig } from './config.ts';
-import { buildFilePaths, type Paths } from './paths.ts';
+import {
+  buildFilePaths,
+  type File,
+  type FileName,
+  type Paths,
+} from './paths.ts';
 import type { ClaspenvConfig } from './types.ts';
 
 /**
@@ -20,6 +25,16 @@ export class Context {
   constructor(root: string) {
     this.paths = buildFilePaths(root);
     this.root = root;
+  }
+
+  /**
+   * Expose information on a named file
+   */
+  file(name: FileName): File {
+    return {
+      name,
+      path: this.paths[name],
+    };
   }
 
   /**
