@@ -8,7 +8,7 @@ export default C('Initialize a claspenv project', async () => {
   const context = buildContext();
   const config: ClaspenvConfig = {};
 
-  const file = context.paths.claspenvConfig;
+  const file = context.file('claspenvConfig');
 
   if (context.isClaspenvProject()) {
     throw new OperationalError(
@@ -24,7 +24,8 @@ export default C('Initialize a claspenv project', async () => {
     };
   }
 
-  saveConfig(file, config);
+  console.log();
+  saveConfig(file.path, config);
 
-  console.log(`\nCreated claspenv configuration: ${file}`);
+  console.log(`Created claspenv configuration: ${file.name}`);
 });

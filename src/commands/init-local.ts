@@ -6,13 +6,13 @@ export default C(
   'Create a local config file',
   { 'script-id': C.flag('string', 'A script ID', { required: true }) },
   (flags) => {
-    const file = buildContext().paths.localClaspenvConfig;
+    const file = buildContext().file('localClaspenvConfig');
     const scriptID = flags['script-id'];
 
-    saveConfig(file, {
+    saveConfig(file.path, {
       local: { script_id: scriptID },
     });
 
-    console.log(`Created a local configuration: ${file}`);
+    console.log(`Created a local configuration: ${file.name}`);
   },
 );
