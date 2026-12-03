@@ -1,8 +1,8 @@
 import C, { OperationalError } from 'larkspur';
 import { saveConfig } from '../config.ts';
 import { buildContext } from '../context.ts';
-import { promptUser } from '../input.ts';
 import { type ClaspenvConfig, CORE_ENVIRONMENTS } from '../types.ts';
+import { promptUser } from '../ui.ts';
 
 export default C('Initialize a claspenv project', async () => {
   const context = buildContext();
