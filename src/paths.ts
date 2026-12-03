@@ -9,7 +9,7 @@ export type Paths = {
   localClaspenvConfig: string;
 };
 
-const FILES: Paths = {
+export const FILES: Paths = {
   claspConfig: '.clasp.json',
   claspenvConfig: '.claspenv.config.json',
   localClaspenvConfig: '.claspenv.config.local.json',
