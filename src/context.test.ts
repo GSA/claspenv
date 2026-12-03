@@ -21,6 +21,14 @@ describe('context', () => {
         join(process.cwd(), '.clasp.json'),
       );
     });
+
+    it('exposes the root directory for paths', () => {
+      const alfa = buildContext({ cwd: '/alfa' });
+      const bravo = buildContext({ cwd: '/bravo' });
+
+      assert.equal(alfa.root, '/alfa');
+      assert.equal(bravo.root, '/bravo');
+    });
   });
 
   describe('Context', () => {

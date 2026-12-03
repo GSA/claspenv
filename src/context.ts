@@ -7,17 +7,19 @@ import type { ClaspenvConfig } from './types.ts';
  * Build an execution context
  */
 export function buildContext({ cwd }: { cwd?: string } = {}): Context {
-  return new Context(buildFilePaths(cwd || process.cwd()));
+  return new Context(cwd || process.cwd());
 }
 
 export class Context {
   paths: Paths;
+  root: string;
 
   /**
    * Create an execution context
    */
-  constructor(paths: Paths) {
-    this.paths = paths;
+  constructor(root: string) {
+    this.paths = buildFilePaths(root);
+    this.root = root;
   }
 
   /**
