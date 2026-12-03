@@ -1,8 +1,5 @@
 import { runClasp } from '../clasp/cli.ts';
-import {
-  getActiveDeploymentID,
-  openActiveDeployment,
-} from '../clasp/deployments.ts';
+import { getActiveDeploymentID, openDeployment } from '../clasp/deployments.ts';
 import { DEPLOYMENT } from '../types.ts';
 import { command, scopeCommands } from './shared.ts';
 
@@ -24,11 +21,11 @@ export default scopeCommands('Deploy to an environment', (env, run) =>
       },
       (flags) =>
         run(() => {
-          const active = getActiveDeploymentID();
-
           if (flags['push-before']) {
             runClasp('push');
           }
+
+          let active = getActiveDeploymentID();
 
           if (active) {
             console.log(`Update existing deployment: ${DEPLOYMENT}`);
@@ -36,10 +33,12 @@ export default scopeCommands('Deploy to an environment', (env, run) =>
           } else {
             console.log(`Create active deployment: ${DEPLOYMENT}`);
             runClasp('deploy', '-d', DEPLOYMENT);
+
+            active = getActiveDeploymentID();
           }
 
-          if (flags['open-after']) {
-            openActiveDeployment(env);
+          if (flags['open-after'] && active) {
+            openDeployment(active);
           }
         }),
     ),

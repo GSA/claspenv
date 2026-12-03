@@ -1,6 +1,6 @@
 import { assert, describe, it, mockClasp } from '../tests.ts';
 import { DEPLOYMENT } from '../types.ts';
-import { getActiveDeploymentID, openActiveDeployment } from './deployments.ts';
+import { getActiveDeploymentID, openDeployment } from './deployments.ts';
 
 const ACTIVE_ID =
   'AKfycbz9UhwnGBN2_sF0UUJOlVVsyb08E_gyiUuY1A4OM88H0bK-oFBqaGIZDBpckoF2rmdIXQ';
@@ -35,23 +35,10 @@ describe('clasp/deployments', () => {
       ));
   });
 
-  describe('openActiveDeployment', () => {
-    it('opens the web app for the active deployment', () =>
-      mockClasp(
-        {
-          'list-deployments': listDeploymentsSource(DEPLOYMENT),
-          'open-web-app': '',
-        },
-        () => {
-          openActiveDeployment('dev');
-        },
-      ));
-
-    it('throws when the environment has no active deployment', () =>
-      mockClasp({ 'list-deployments': listDeploymentsSource('Test') }, () => {
-        assert.throws(() => openActiveDeployment('dev'), {
-          message: 'No active deployment was found for dev',
-        });
+  describe('openDeployment', () => {
+    it('opens the requested web app', () =>
+      mockClasp({ 'open-web-app': '' }, () => {
+        openDeployment('test-id');
       }));
   });
 });

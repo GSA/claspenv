@@ -1,5 +1,4 @@
-import { OperationalError } from 'larkspur';
-import { DEPLOYMENT, type Environment } from '../types.ts';
+import { DEPLOYMENT } from '../types.ts';
 import { captureClaspOutput, runClasp } from './cli.ts';
 
 /**
@@ -14,16 +13,8 @@ export function getActiveDeploymentID(): string | null {
 }
 
 /**
- * Open the actively deployed Google Apps Script application in a browser
+ * Open a deployed web app in a browser
  */
-export function openActiveDeployment(environment: Environment): void {
-  const id = getActiveDeploymentID();
-
-  if (!id) {
-    throw new OperationalError(
-      `No active deployment was found for ${environment}`,
-    );
-  }
-
+export function openDeployment(id: string): void {
   runClasp('open-web-app', id);
 }
