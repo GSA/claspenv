@@ -12,11 +12,11 @@ export default C('Initialize a claspenv project', async () => {
 
   if (context.isClaspenvProject()) {
     throw new OperationalError(
-      'You must clear your existing claspenv configuration files to re-initialize',
+      'You must clear your existing configuration files to re-initialize',
     );
   }
 
-  console.log('Please enter the script IDs for each environment:\n');
+  console.log('Enter the script ID for each environment:\n');
 
   for (const env of [...CORE_ENVIRONMENTS].sort()) {
     config[env] = {
@@ -26,6 +26,5 @@ export default C('Initialize a claspenv project', async () => {
 
   saveConfig(file, config);
 
-  console.log('\nA claspenv configuration file was created:');
-  console.log(file);
+  console.log(`\nCreated claspenv configuration: ${file}`);
 });

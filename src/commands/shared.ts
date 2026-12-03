@@ -31,7 +31,7 @@ export function scopeCommands(
 
         if (!config) {
           throw new OperationalError(
-            `No configuration found for environment: ${env}`,
+            `No claspenv configuration was found for ${env}`,
           );
         }
 

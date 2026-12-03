@@ -40,7 +40,7 @@ export function loadConfig(
       return fallback;
     }
 
-    throw new Error(`Could not load configuration from ${file}`, { cause });
+    throw new Error(`Could not load configuration file at ${file}`, { cause });
   }
 
   try {
