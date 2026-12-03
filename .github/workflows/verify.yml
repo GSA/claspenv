@@ -1,0 +1,35 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Check the build
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: build
+
+  check:
+    name: Check types
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: check
+
+  lint:
+    name: Lint
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: lint
+
+  test:
+    name: Run tests
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: test
