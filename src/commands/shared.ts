@@ -8,6 +8,15 @@ import { withScriptID } from '../clasp/config.ts';
 import { buildContext } from '../context.ts';
 import { ENVIRONMENTS, type Environment } from '../types.ts';
 
+export { OperationalError };
+
+/**
+ * Define a command
+ */
+export function command(build: (factory: typeof C) => Command): Command {
+  return build(C);
+}
+
 /**
  * Define a group of commands scoped by environment
  */

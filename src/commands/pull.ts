@@ -1,7 +1,6 @@
-import C from 'larkspur';
 import { runClasp } from '../clasp/cli.ts';
-import { scopeCommands } from './shared.ts';
+import { command, scopeCommands } from './shared.ts';
 
 export default scopeCommands('Pull code', (env, run) =>
-  C(`Pull code from ${env}`, () => run(() => runClasp('pull'))),
+  command((C) => C(`Pull code from ${env}`, () => run(() => runClasp('pull')))),
 );
