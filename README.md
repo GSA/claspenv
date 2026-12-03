@@ -4,7 +4,7 @@
 
 - [Installation](#installation)
 - [Environments](#environments)
-- [Initializing `claspenv`](#initializing-claspenv)
+- [Configuring `claspenv`](#configuring-claspenv)
 - [Configuring a Local Project](#configuring-a-local-project)
 - [Usage](#usage)
   - [Pulling](#pulling)
@@ -23,6 +23,8 @@ In an existing repository for [a fully configured `clasp` project](https://githu
 npm install --save-dev @google/clasp@3 claspenv
 ```
 
+While the `clasp` documentation suggests a global installation, saving `claspenv` and `clasp` as project dependencies allows every member of your team to use identical versions of these tools.
+
 If you haven't already done so, allow `clasp` to manage your Apps Script projects:
 
 ```sh
@@ -35,11 +37,9 @@ You will be guided through authenticating with Google Drive to allow `clasp` to 
 
 `claspenv` supports a `dev`, `stage`, and `prod` environment, as well as a separate `local` environment that is specific to each developer. Each environment is an isolated copy of an existing Apps Script project, with a separate script ID.
 
-Before configuring `claspenv`, create two copies of the project whose script ID is stored in `.clasp.json`. The original project will be your `dev` environment, and the two copies will be `stage` and `prod`. Once you've created your three projects, collect the script ID of each project.
+Before configuring `claspenv`, create two copies of the project whose script ID is stored in `.clasp.json`. The original project will be your `dev` environment, and the two copies will be `stage` and `prod`. Once you've created your three projects, get the script ID of each project from the IDs section of the Project Settings page.
 
-The rest of this documentation uses `<environment>` as a placeholder for any command that requires a named environment. When running the actual command, replace `<environment>` with either `dev`, `local`, `prod`, or `stage`.
-
-## Initializing `claspenv`
+## Configuring `claspenv`
 
 In your existing `clasp` project, run the following command:
 
@@ -47,11 +47,13 @@ In your existing `clasp` project, run the following command:
 npx claspenv init
 ```
 
-This will prompt you for the script IDs of the `dev`, `stage`, and `prod` projects. Once you provide them, you'll have a `.claspenv.config.json` file with these IDs that you can commit. To allow each developer on the project to manage a local environment, add `.claspenv.config.local.json` to the `.gitignore` and commit that as well.
+This will prompt you for the script IDs of the `dev`, `stage`, and `prod` projects. After providing these IDs, you'll have a `.claspenv.config.json` file with each environment's ID.
+
+To allow each developer on the project to manage their own local environment, add `.claspenv.config.local.json` to the `.gitignore` and commit that as well.
 
 ## Configuring a Local Project
 
-The projects described in `.claspenv.config.json` are shared by all developers on the project. `claspenv` also supports a `local` environment used for your personal copy of the project. To use this, first copy the `dev` version of the Apps Script project to your own Google Drive. Get its script ID, then run the following command:
+The projects described in `.claspenv.config.json` are shared by all developers on the project. `claspenv` also supports a `local` environment used for your personal copy of the project. To run a local environment, first copy the `dev` version of the Apps Script project to your own Google Drive. Get its script ID, then run the following command:
 
 ```sh
 npx claspenv init-local --script-id <id>
@@ -62,6 +64,8 @@ This will create a `.claspenv.config.local.json` with the ID of your local proje
 ## Usage
 
 In your `clasp` project, you can interact with the `claspenv` CLI by running `npx claspenv`. For a full list of all commands and options, run `npx claspenv explore`.
+
+The rest of this documentation uses `<environment>` as a placeholder for a named environment used by a command. When running the actual command, replace `<environment>` with either `dev`, `local`, `prod`, or `stage`. The `dev`, `prod`, and `stage` environments read their script IDs from the shared `.claspenv.config.json`, while the `local` environment uses the script ID for your local project stored in the untracked `.claspenv.config.local.json` file.
 
 ### Pulling
 
@@ -113,17 +117,17 @@ npx claspenv deploy <environment> --push-before --open-after
 
 To keep user-facing URLs stable, `claspenv` uses a fixed deployment named `claspenv-active`, which will be created the first time you run `claspenv deploy <environment>`. All subsequent deployments will update that existing deployment.
 
-When you run `claspenv deploy <environment>`, the most recently pushed code is deployed, rather than your local code. To deploy your most recent local changes, run `claspenv push <environment>` first, or run `claspenv deploy <environment> --push-before`.
+When you run `claspenv deploy <environment>`, the most recently pushed code is deployed, rather than your local code. To deploy your most recent local changes, run `claspenv deploy <environment> --push-before`.
 
 #### Deployment Version Limits
 
-Google Apps Script enforces a hard limit of 200 versions per project. Each deployment (including redeployments) creates a new version, so you will eventually reach this limit regardless of your deployment strategy. There is no way around this limit.
+Google Apps Script enforces a hard limit of 200 versions per project. Each deployment (including redeployments) creates a new version, so you will eventually reach this limit regardless of your deployment strategy. There is no way around this restriction.
 
-When you approach or reach the 200 version limit, you must manually delete old versions to free up space. To do this:
+When you approach or reach 200 versions, you must manually delete old versions to free up space. To do this:
 
 1. Open your Apps Script project in the browser.
-2. Click **Project History** (the history icon).
-3. Click **Bulk delete versions**.
+2. Click **Project History**.
+3. Click the delete icon in the lower right.
 4. Select the versions you want to delete and confirm.
 
 For more information, see [Google's documentation on bulk deletion](https://developers.google.com/apps-script/guides/versions#bulk-delete).
