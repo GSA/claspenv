@@ -1,6 +1,6 @@
 # claspenv
 
-`claspenv` is a command-line utility for managing Google Apps Script environments through [clasp](https://github.com/google/CLASP). It is still in early development, and using it incorrectly on an existing project could lead to data loss. Please back up your projects before installing `claspenv`.
+`claspenv` is a command-line utility that manages environments for Google Apps Script web apps through [clasp](https://github.com/google/CLASP). It is still in early development, and using it incorrectly on an existing project could lead to data loss. Please back up your projects before installing `claspenv`.
 
 - [Installation](#installation)
 - [Environments](#environments)
