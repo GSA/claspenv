@@ -1,4 +1,5 @@
 .DS_Store
 /.vscode/
+/claspenv-*.tgz
 /dist/
 /node_modules/
