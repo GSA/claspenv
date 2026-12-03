@@ -14,7 +14,7 @@ export { assert, describe, it };
  */
 export function mockClasp<T extends string>(
   commands: Record<T, string>,
-  use: (checkArgs: (command: T) => string[]) => void,
+  use: (checkArgs: (command: T) => string[]) => void | Promise<void>,
 ): Promise<void> {
   return useTempDir(async (root): Promise<void> => {
     const entryPoint = join(root, 'mock-clasp.mjs');
@@ -70,7 +70,7 @@ await import('./' + fixture.file);
     };
 
     try {
-      use(checkArgs);
+      await use(checkArgs);
     } finally {
       hook.deregister();
     }
