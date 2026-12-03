@@ -35,7 +35,7 @@ export function withScriptID(
 
   const changeID = (id: string): void => {
     config.scriptId = id;
-    fs.writeFileSync(clasp, JSON.stringify(config, null, 2));
+    fs.writeFileSync(clasp, `${JSON.stringify(config, null, 2)}\n`);
   };
 
   try {
