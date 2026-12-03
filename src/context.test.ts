@@ -37,12 +37,15 @@ describe('context', () => {
       it('exposes the name and path to a file', () => {
         assert.deepEqual<File>(
           buildContext({ cwd: '/alfa' }).file('claspConfig'),
-          { name: 'claspConfig', path: '/alfa/.clasp.json' },
+          { name: '.clasp.json', path: '/alfa/.clasp.json' },
         );
 
         assert.deepEqual<File>(
           buildContext({ cwd: '/bravo' }).file('claspenvConfig'),
-          { name: 'claspenvConfig', path: '/bravo/.claspenv.config.json' },
+          {
+            name: '.claspenv.config.json',
+            path: '/bravo/.claspenv.config.json',
+          },
         );
       });
     });

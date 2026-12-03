@@ -24,7 +24,7 @@ export type FileName = keyof Paths;
  * A reference to a file
  */
 export type File = {
-  name: FileName;
+  name: string;
   path: string;
 };
 

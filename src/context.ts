@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { loadConfig } from './config.ts';
 import {
   buildFilePaths,
+  FILES,
   type File,
   type FileName,
   type Paths,
@@ -32,7 +33,7 @@ export class Context {
    */
   file(name: FileName): File {
     return {
-      name,
+      name: FILES[name],
       path: this.paths[name],
     };
   }
