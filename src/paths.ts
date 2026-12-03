@@ -21,6 +21,14 @@ export const FILES: Paths = {
 export type FileName = keyof Paths;
 
 /**
+ * A reference to a file
+ */
+export type File = {
+  name: FileName;
+  path: string;
+};
+
+/**
  * Build paths to all known files relative to a root directory
  */
 export function buildFilePaths(rootDir: string): Paths {
