@@ -1,4 +1,5 @@
 import { type Command, testCommand as testLarkspurCommand } from 'larkspur';
+import { buildContext, type Context } from '../context.ts';
 import { describe, it, useTempDir } from '../tests.ts';
 
 /**
@@ -13,7 +14,7 @@ type CommandTester = (
  */
 type CommandTest = (
   run: CommandTester,
-  context: { cwd: string },
+  context: { cwd: string; context: Context },
 ) => Promise<void>;
 
 /**
@@ -36,7 +37,7 @@ export function testCommand(
           process.chdir(cwd);
 
           try {
-            await use(run, { cwd });
+            await use(run, { cwd, context: buildContext({ cwd }) });
           } finally {
             process.chdir(originalDir);
           }
