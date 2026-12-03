@@ -65,7 +65,7 @@ This will create a `.claspenv.config.local.json` with the ID of your local proje
 
 In your `clasp` project, you can interact with the `claspenv` CLI by running `npx claspenv`. For a full list of all commands and options, run `npx claspenv explore`.
 
-The rest of this documentation uses `<environment>` as a placeholder for a named environment used by a command. When running the actual command, replace `<environment>` with either `dev`, `local`, `prod`, or `stage`. The `dev`, `prod`, and `stage` environments read their script IDs from the shared `.claspenv.config.json`, while the `local` environment uses the script ID for your local project stored in the untracked `.claspenv.config.local.json` file.
+The rest of this documentation uses `<environment>` as a placeholder for a named environment used by a command. When running the actual command, replace `<environment>` with `dev`, `local`, `prod`, or `stage`. The `dev`, `prod`, and `stage` environments read their script IDs from the shared `.claspenv.config.json`, while the `local` environment uses the script ID for your local project stored in the untracked `.claspenv.config.local.json` file.
 
 ### Pulling
 
@@ -134,7 +134,7 @@ For more information, see [Google's documentation on bulk deletion](https://deve
 
 ### Opening Active Deployments
 
-To open an active deployment for an enviroment in your default browser, run:
+To open an active deployment for an environment in your default browser, run:
 
 ```sh
 npx claspenv open <environment>
@@ -142,4 +142,4 @@ npx claspenv open <environment>
 
 ## Feedback and Questions
 
-Email [anthony.peluso@gsa.gov](mailto:anthony.peluso@gsa.gov)
+Email [anthony.peluso@gsa.gov](mailto:anthony.peluso@gsa.gov).
