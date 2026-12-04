@@ -22,6 +22,12 @@ jobs:
     with:
       script: check
 
+  check:
+    name: Check the version
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: check:version
+
   lint:
     name: Lint
     uses: ./.github/workflows/run-script.yml
