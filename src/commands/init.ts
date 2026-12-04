@@ -6,7 +6,7 @@ import { type Prompt, promptUser } from '../ui.ts';
 import { C, OperationalError } from './shared.ts';
 
 /**
- * Create the init command when a given input source
+ * Create an init command
  */
 export function createInit(prompt: Prompt) {
   return C('Initialize a claspenv project', async () => {

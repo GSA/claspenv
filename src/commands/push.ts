@@ -3,9 +3,9 @@ import { type Prompt, promptUser, userRejected } from '../ui.ts';
 import { C, scopeCommands } from './shared.ts';
 
 /**
- * Create a push command with a given prompt
+ * Create a push command
  */
-export function createPush(prompt: Prompt): ReturnType<typeof scopeCommands> {
+export function createPush(prompt: Prompt) {
   return scopeCommands('Push code', (env, run) =>
     C(`Push code to ${env}`, async () => {
       if (
