@@ -4,9 +4,9 @@ import { getActiveDeploymentID, openDeployment } from './deployments.ts';
 
 describe('clasp/deployments', () => {
   describe('getActiveDeploymentID', () => {
-    it('returns null when the listing has no active deployment', () =>
+    it('returns undefined when the listing has no active deployment', () =>
       mockClasp({ 'list-deployments': mockDeployments() }, () => {
-        assert.equal(getActiveDeploymentID(), null);
+        assert.equal(getActiveDeploymentID(), undefined);
       }));
 
     it('returns the ID of the active deployment', () =>

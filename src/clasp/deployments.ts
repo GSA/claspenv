@@ -4,12 +4,18 @@ import { captureClaspOutput, runClasp } from './cli.ts';
 /**
  * Get the active deployment ID for the currently set environment
  */
-export function getActiveDeploymentID(): string | null {
+export function getActiveDeploymentID(): string | undefined {
   const line = captureClaspOutput('list-deployments')
     .split('\n')
-    .find((l) => l.includes(DEPLOYMENT));
+    .map((l) =>
+      l
+        .split('- ')
+        .map((f) => f.trim())
+        .filter(Boolean),
+    )
+    .find(([_, label]) => label === DEPLOYMENT);
 
-  return line?.split(' ')[1]?.trim() || null;
+  return line?.[0]?.split(' ')[0];
 }
 
 /**

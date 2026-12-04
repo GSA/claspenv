@@ -11,7 +11,7 @@ export function mockDeployments({
   const deployments = [
     'Found 3 deployments.',
     '- alfa @HEAD',
-    '- bravo @4 - Test',
+    `- bravo @4 - ${DEPLOYMENT}-bravo`,
   ];
 
   if (activeID) {
