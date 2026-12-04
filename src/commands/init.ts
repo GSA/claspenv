@@ -23,9 +23,13 @@ export function createInit(prompt: Prompt) {
     console.log('Enter the script ID for each environment:\n');
 
     for (const env of CORE_ENVIRONMENTS) {
-      config[env] = {
-        script_id: await prompt(`${env}:`),
-      };
+      const scriptID = await prompt(`${env}:`);
+
+      if (scriptID === null) {
+        return;
+      }
+
+      config[env] = { script_id: scriptID };
     }
 
     console.log();

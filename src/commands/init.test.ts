@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { join } from 'node:path';
 import { loadConfig } from '../config.ts';
 import { FILES } from '../paths.ts';
@@ -37,5 +38,20 @@ testCommand(init, 'init', (it) => {
 
     const retry = await run();
     assert(retry.error?.message.includes('clear'));
+  });
+});
+
+const cancelled = createInit(async (question) => {
+  if (question === 'dev:') return 'dev-script';
+  assert.equal(question, 'stage:');
+  return null;
+});
+
+testCommand(cancelled, 'init', (it) => {
+  it('stops execution when a user cancels a prompt', async (run, { cwd }) => {
+    const result = await run();
+
+    assert.equal(result.error, undefined);
+    assert.equal(fs.existsSync(join(cwd, FILES.claspenvConfig)), false);
   });
 });
