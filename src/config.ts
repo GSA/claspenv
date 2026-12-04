@@ -19,7 +19,8 @@ function isEnvironment(input: string): input is Environment {
  */
 function isEnvironmentConfig(input: unknown): input is EnvironmentConfig {
   return (
-    isRecord(input) && (input as EnvironmentConfig).script_id !== undefined
+    isRecord(input) &&
+    typeof (input as EnvironmentConfig).script_id === 'string'
   );
 }
 
