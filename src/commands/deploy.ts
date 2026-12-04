@@ -34,6 +34,8 @@ export function createDeploy(prompt: Prompt) {
           return;
         }
 
+        console.log();
+
         run(() => {
           if (flags['push-before']) {
             runClasp('push');
