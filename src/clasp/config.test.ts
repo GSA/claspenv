@@ -1,11 +1,7 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { buildContext } from '../context.ts';
 import { assert, describe, it, useTempDir } from '../tests.ts';
 import { type ClaspConfig, getScriptID, withScriptID } from './config.ts';
-
-function readClaspConfig(configPath: string): ClaspConfig {
-  return JSON.parse(readFileSync(configPath, 'utf8')) as ClaspConfig;
-}
 
 describe('clasp/config', () => {
   describe('getScriptID', () => {
@@ -45,12 +41,12 @@ describe('clasp/config', () => {
         let hasRun = false;
 
         withScriptID(context, 'override', () => {
-          assert.equal(readClaspConfig(claspConfig).scriptId, 'override');
+          assert.equal(getScriptID(context), 'override');
           hasRun = true;
         });
 
         assert.equal(hasRun, true);
-        assert.equal(readClaspConfig(claspConfig).scriptId, 'original');
+        assert.equal(getScriptID(context), 'original');
       }));
 
     it('restores the script ID when the action throws', () =>
@@ -64,13 +60,13 @@ describe('clasp/config', () => {
         assert.throws(
           () =>
             withScriptID(context, 'override', () => {
-              assert.equal(readClaspConfig(claspConfig).scriptId, 'override');
+              assert.equal(getScriptID(context), 'override');
               throw error;
             }),
           (cause: unknown) => cause === error,
         );
 
-        assert.equal(readClaspConfig(claspConfig).scriptId, 'original');
+        assert.equal(getScriptID(context), 'original');
       }));
   });
 });
