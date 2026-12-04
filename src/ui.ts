@@ -31,3 +31,14 @@ export const promptUser: Prompt = (question) => {
     });
   });
 };
+
+/**
+ * Return whether a user rejected a confirmation prompt
+ */
+export async function userRejected(
+  prompt: Prompt,
+  question: string,
+): Promise<boolean> {
+  const response = await prompt(`${question} (y/N):`);
+  return response === null || response.toLocaleLowerCase() !== 'y';
+}
