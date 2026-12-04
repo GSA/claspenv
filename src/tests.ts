@@ -37,15 +37,15 @@ export function mockClasp<T extends string>(
     await writeFile(
       entryPoint,
       `
-import { ok as validateCommand } from 'node:assert/strict';
-import { appendFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 const fixtures = new Map(${JSON.stringify([...fixtures])});
 const command = process.argv[2];
 const fixture = fixtures.get(command);
-validateCommand(fixture, 'Unexpected clasp command: ' + command);
+assert(fixture, 'Unexpected clasp command: ' + command);
 
-appendFileSync(fixture.log, JSON.stringify(process.argv.slice(3).join(' ')) + '\\n');
+fs.appendFileSync(fixture.log, JSON.stringify(process.argv.slice(3).join(' ')) + '\\n');
 await import('./' + fixture.file);
       `,
     );
