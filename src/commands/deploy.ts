@@ -18,6 +18,7 @@ export default scopeCommands('Deploy to an environment', (env, run) =>
       run(() => {
         if (flags['push-before']) {
           runClasp('push');
+          console.log();
         }
 
         let active = getActiveDeploymentID();
@@ -33,6 +34,7 @@ export default scopeCommands('Deploy to an environment', (env, run) =>
         }
 
         if (flags['open-after'] && active) {
+          console.log();
           openDeployment(active);
         }
       }),
