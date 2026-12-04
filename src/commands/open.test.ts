@@ -18,7 +18,7 @@ testCommand(open, 'open', (it) => {
 
           assert.equal(result.error, undefined);
 
-          assert.deepEqual(checkArgs('list-deployments'), ['']);
+          assert.deepEqual(checkArgs('list-deployments'), ['--json']);
           assert.deepEqual(checkArgs('open-web-app'), [mocked.activeID]);
         },
       );
@@ -34,7 +34,7 @@ testCommand(open, 'open', (it) => {
           const result = await test(() => run(env));
           assert(result.error?.message.includes(env));
 
-          assert.deepEqual(checkArgs('list-deployments'), ['']);
+          assert.deepEqual(checkArgs('list-deployments'), ['--json']);
           assert.deepEqual(checkArgs('open-web-app'), []);
         },
       );
