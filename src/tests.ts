@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { pathToFileURL } from 'node:url';
+import * as clasp from './clasp/meta.ts';
 
 export { assert, describe, it };
 
@@ -51,7 +52,7 @@ await import('./' + fixture.file);
 
     const hook = registerHooks({
       resolve(specifier, context, nextResolve) {
-        if (specifier === '@google/clasp') {
+        if (specifier === clasp.PACKAGE) {
           return { url, shortCircuit: true };
         }
 
