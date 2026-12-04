@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { loadConfig } from '../config.ts';
 import { FILES } from '../paths.ts';
 import { testCommand } from '../tests/commands.ts';
+import { generateID } from '../tests/ids.ts';
 import { assert } from '../tests.ts';
 import type { ClaspenvConfig } from '../types.ts';
 import initLocal from './init-local.ts';
@@ -14,26 +15,39 @@ testCommand(initLocal, 'init-local', (it) => {
 
     assert.equal(fs.existsSync(configPath), false);
 
-    const result = await run('--script-id', 'local-script');
+    const id = generateID('local');
+    const result = await run('--script-id', id);
 
     assert.equal(result.error, undefined);
     assert(result.stdout.includes(config));
 
     assert.deepEqual<ClaspenvConfig>(loadConfig(configPath), {
-      local: { script_id: 'local-script' },
+      local: { script_id: id },
     });
   });
 
   it('overwrites an existing local config', async (run, { cwd }) => {
     const configPath = join(cwd, FILES.localClaspenvConfig);
 
-    await run('--script-id', 'old-script');
-    const result = await run('--script-id', 'new-script');
+    const alfa = generateID('alfa');
+    const bravo = generateID('bravo');
+
+    await run('--script-id', alfa);
+    const result = await run('--script-id', bravo);
 
     assert.equal(result.error, undefined);
 
     assert.deepEqual<ClaspenvConfig>(loadConfig(configPath), {
-      local: { script_id: 'new-script' },
+      local: { script_id: bravo },
     });
+  });
+
+  it('validates the script ID', async (run) => {
+    const invalid = generateID('alfa', { invalid: true });
+
+    const result = await run('--script-id', invalid);
+
+    assert.notEqual(result.error, undefined);
+    assert(result.stderr.includes(invalid));
   });
 });
