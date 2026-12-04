@@ -84,7 +84,7 @@ function checkVersions(claspenvVersion) {
   assert.equal(tools.clasp, CLASP_VERSION);
   assert.equal(tools.claspenv, claspenvVersion);
 
-  console.log(versions);
+  console.log(versions.trim());
 }
 
 try {
