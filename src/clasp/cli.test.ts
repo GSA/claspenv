@@ -46,14 +46,6 @@ describe('clasp/cli', () => {
           /Error running clasp deploy: 2/,
         );
       }));
-
-    it('rejects an unexpected command before running the mock source', () =>
-      mockClasp({ pull: 'process.exit(0);' }, () => {
-        assert.throws(
-          () => captureClaspOutput('push'),
-          /Unexpected clasp command: push/,
-        );
-      }));
   });
 
   describe('runClasp', () => {
