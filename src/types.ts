@@ -1,5 +1,5 @@
-// The fixed name of the deployment used by claspenv
-export const DEPLOYMENT = 'claspenv-active';
+// The fixed name of the active deployment used by claspenv
+export const ACTIVE_DEPLOYMENT = 'claspenv-active';
 
 // The core environments
 export const CORE_ENVIRONMENTS = ['dev', 'stage', 'prod'] as const;

@@ -1,4 +1,4 @@
-import { DEPLOYMENT } from '../types.ts';
+import { ACTIVE_DEPLOYMENT } from '../types.ts';
 import { captureClaspOutput, runClasp } from './cli.ts';
 
 /**
@@ -13,7 +13,7 @@ export function getActiveDeploymentID(): string | undefined {
         .map((f) => f.trim())
         .filter(Boolean),
     )
-    .find(([_, label]) => label === DEPLOYMENT);
+    .find(([_, label]) => label === ACTIVE_DEPLOYMENT);
 
   return line?.[0]?.split(' ')[0];
 }

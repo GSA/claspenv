@@ -1,6 +1,6 @@
 import { runClasp } from '../clasp/cli.ts';
 import { getActiveDeploymentID, openDeployment } from '../clasp/deployments.ts';
-import { DEPLOYMENT } from '../types.ts';
+import { ACTIVE_DEPLOYMENT } from '../types.ts';
 import { type Prompt, promptUser, userRejected } from '../ui.ts';
 import { C, scopeCommands } from './shared.ts';
 
@@ -45,11 +45,11 @@ export function createDeploy(prompt: Prompt) {
           let active = getActiveDeploymentID();
 
           if (active) {
-            console.log(`Update existing deployment: ${DEPLOYMENT}`);
-            runClasp('redeploy', '-d', DEPLOYMENT, active);
+            console.log(`Update existing deployment: ${ACTIVE_DEPLOYMENT}`);
+            runClasp('redeploy', '-d', ACTIVE_DEPLOYMENT, active);
           } else {
-            console.log(`Create active deployment: ${DEPLOYMENT}`);
-            runClasp('deploy', '-d', DEPLOYMENT);
+            console.log(`Create active deployment: ${ACTIVE_DEPLOYMENT}`);
+            runClasp('deploy', '-d', ACTIVE_DEPLOYMENT);
 
             active = getActiveDeploymentID();
           }

@@ -1,7 +1,7 @@
 import { testCommand, withEnvironments } from '../tests/commands.ts';
 import { mockDeployments } from '../tests/deployments.ts';
 import { assert, mockClasp } from '../tests.ts';
-import { DEPLOYMENT } from '../types.ts';
+import { ACTIVE_DEPLOYMENT } from '../types.ts';
 import { createDeploy } from './deploy.ts';
 
 let response = 'y';
@@ -20,7 +20,10 @@ testCommand(deploy, 'deploy', (it) => {
               const result = await test(() => run(env));
 
               assert.equal(result.error, undefined);
-              assert.deepEqual(checkArgs('deploy'), [`-d ${DEPLOYMENT}`]);
+
+              assert.deepEqual(checkArgs('deploy'), [
+                `-d ${ACTIVE_DEPLOYMENT}`,
+              ]);
             },
           );
         } finally {
@@ -54,7 +57,7 @@ testCommand(deploy, 'deploy', (it) => {
           const result = await test(() => run(env));
 
           assert.equal(result.error, undefined);
-          assert.deepEqual(checkArgs('deploy'), [`-d ${DEPLOYMENT}`]);
+          assert.deepEqual(checkArgs('deploy'), [`-d ${ACTIVE_DEPLOYMENT}`]);
         },
       );
     });
@@ -72,7 +75,7 @@ testCommand(deploy, 'deploy', (it) => {
           assert.equal(result.error, undefined);
 
           assert.deepEqual(checkArgs('redeploy'), [
-            `-d ${DEPLOYMENT} ${mocked.activeID}`,
+            `-d ${ACTIVE_DEPLOYMENT} ${mocked.activeID}`,
           ]);
         },
       );
@@ -90,7 +93,7 @@ testCommand(deploy, 'deploy', (it) => {
 
           assert.equal(result.error, undefined);
           assert.deepEqual(checkArgs('push'), ['']);
-          assert.deepEqual(checkArgs('deploy'), [`-d ${DEPLOYMENT}`]);
+          assert.deepEqual(checkArgs('deploy'), [`-d ${ACTIVE_DEPLOYMENT}`]);
         },
       );
     });
@@ -110,7 +113,7 @@ testCommand(deploy, 'deploy', (it) => {
           assert.equal(result.error, undefined);
 
           assert.deepEqual(checkArgs('redeploy'), [
-            `-d ${DEPLOYMENT} ${mocked.activeID}`,
+            `-d ${ACTIVE_DEPLOYMENT} ${mocked.activeID}`,
           ]);
 
           assert.deepEqual(checkArgs('open-web-app'), [mocked.activeID]);
