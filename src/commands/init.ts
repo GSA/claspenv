@@ -1,3 +1,4 @@
+import { validateScriptID } from '../clasp/ids.ts';
 import { saveConfig } from '../config.ts';
 import { buildContext } from '../context.ts';
 import { type ClaspenvConfig, CORE_ENVIRONMENTS } from '../types.ts';
@@ -29,7 +30,11 @@ export function createInit(prompt: Prompt) {
         return;
       }
 
-      config[env] = { script_id: scriptID };
+      config[env] = {
+        script_id: validateScriptID(scriptID, (id) => {
+          throw new OperationalError(`Invalid script ID: ${id}`);
+        }),
+      };
     }
 
     console.log();
