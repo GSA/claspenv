@@ -1,19 +1,15 @@
 import { resolve } from 'node:path';
 
-/**
- * Paths to known files
- */
-export type Paths = {
-  claspConfig: string;
-  claspenvConfig: string;
-  localClaspenvConfig: string;
-};
-
-export const FILES: Paths = {
+export const FILES = {
   claspConfig: '.clasp.json',
   claspenvConfig: '.claspenv.config.json',
   localClaspenvConfig: '.claspenv.config.local.json',
 };
+
+/**
+ * Paths to known files
+ */
+export type Paths = typeof FILES;
 
 /**
  * The name of a known file
