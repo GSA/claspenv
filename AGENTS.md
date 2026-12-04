@@ -31,4 +31,4 @@ claspenv is a TypeScript CLI for managing Google Apps Script project environment
 - The Verify workflow runs build, type checking, version consistency, and lint on Node 26. It runs the unit tests and Clasp smoke test on Node 22, 24, and 26.
 - Update `package.json`, `package-lock.json`, and `VERSION` in `src/version.ts` together when changing the package version. Run `npm run check:version` to verify the manifest and CLI versions match.
 - `npm run test:clasp` builds and packs the CLI, installs it with a pinned Clasp version in a temporary consumer project, and checks both installed versions with `claspenv versions --json`.
-- Clasp is an optional npm peer in the 3.x range. Commands that invoke it resolve the consumer project's installed `@google/clasp` package. When changing Clasp compatibility, review the peer range, the version in `src/clasp/meta.ts`, and the smoke test pin together.
+- Clasp is an optional npm peer in the `^3.2.0` range. Commands that invoke it resolve the consumer project's installed `@google/clasp` package. When changing Clasp compatibility, review the peer range, the version in `src/clasp/meta.ts`, and the smoke test pin together.
