@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   npm-script:
-    name: Run (${{ inputs.node-version }})
+    name: Run (v${{ inputs.node-version }})
     runs-on: ubuntu-latest
 
     steps:
