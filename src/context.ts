@@ -39,7 +39,7 @@ export class Context {
   }
 
   /**
-   * Determine whether a context appears to be a claspenv project
+   * Determine whether a context is rooted in a claspenv project
    */
   isClaspenvProject(): boolean {
     const { paths } = this;
@@ -50,7 +50,7 @@ export class Context {
   }
 
   /**
-   * Load configuration for all environments
+   * Load configuration data for all environments
    */
   loadConfig(): ClaspenvConfig {
     const { paths } = this;
