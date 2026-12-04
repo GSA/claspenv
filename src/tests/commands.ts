@@ -74,14 +74,16 @@ export function withEnvironments(
   }, {});
 
   for (const environment of ENVIRONMENTS) {
-    define(environment, async <T>(use: () => Promise<T>): Promise<T> => {
-      const { paths } = buildContext();
+    describe(environment, () => {
+      define(environment, async <T>(use: () => Promise<T>): Promise<T> => {
+        const { paths } = buildContext();
 
-      saveConfig(paths.claspenvConfig, core);
-      saveConfig(paths.localClaspenvConfig, local);
-      fs.writeFileSync(paths.claspConfig, JSON.stringify(clasp));
+        saveConfig(paths.claspenvConfig, core);
+        saveConfig(paths.localClaspenvConfig, local);
+        fs.writeFileSync(paths.claspConfig, JSON.stringify(clasp));
 
-      return use();
+        return use();
+      });
     });
   }
 }

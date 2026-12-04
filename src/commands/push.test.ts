@@ -4,7 +4,7 @@ import push from './push.ts';
 
 testCommand(push, 'push', (it) => {
   withEnvironments((env, test) => {
-    it(`pushes to ${env}`, async (run) => {
+    it('pushes code', async (run) => {
       await mockClasp({ push: '' }, async (checkArgs) => {
         const result = await test(() => run(env));
 

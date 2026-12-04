@@ -5,7 +5,7 @@ import open from './open.ts';
 
 testCommand(open, 'open', (it) => {
   withEnvironments((env, test) => {
-    it(`opens the ${env} deployment`, async (run) => {
+    it('opens the active deployment', async (run) => {
       await mockClasp(
         {
           'list-deployments': mockDeployments({ activeID: 'active' }),
@@ -22,7 +22,7 @@ testCommand(open, 'open', (it) => {
       );
     });
 
-    it(`throws an error if no ${env} deployment is found`, async (run) => {
+    it('throws when no active deployment is found', async (run) => {
       await mockClasp(
         {
           'list-deployments': mockDeployments(),
