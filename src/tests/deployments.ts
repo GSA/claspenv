@@ -1,22 +1,37 @@
+import { generateID } from '../tests/ids.ts';
 import { DEPLOYMENT } from '../types.ts';
+
+/**
+ * A mocked list of deployments
+ */
+type MockedDeployments = {
+  activeID: string | null;
+  code: string;
+};
 
 /**
  * Generate code to mock deployments
  */
 export function mockDeployments({
-  activeID,
+  active = false,
 }: {
-  activeID?: string;
-} = {}): string {
+  active?: boolean;
+} = {}): MockedDeployments {
   const deployments = [
     'Found 3 deployments.',
-    '- alfa @HEAD',
-    `- bravo @4 - ${DEPLOYMENT}-bravo`,
+    `- ${generateID('a')} @HEAD`,
+    `- ${generateID('b')} @4 - ${DEPLOYMENT}-bravo`,
   ];
 
-  if (activeID) {
+  let activeID: string | null = null;
+
+  if (active) {
+    activeID = generateID('c');
     deployments.push(`- ${activeID} @1 - ${DEPLOYMENT}`);
   }
 
-  return `console.log(${JSON.stringify(deployments.join('\n'))});`;
+  return {
+    activeID,
+    code: `console.log(${JSON.stringify(deployments.join('\n'))});`,
+  };
 }

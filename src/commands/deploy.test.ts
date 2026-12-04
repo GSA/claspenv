@@ -8,7 +8,7 @@ testCommand(deploy, 'deploy', (it) => {
   withEnvironments((env, test) => {
     it('creates a new active deployment', async (run) => {
       await mockClasp(
-        { deploy: '', 'list-deployments': mockDeployments() },
+        { deploy: '', 'list-deployments': mockDeployments().code },
         async (checkArgs) => {
           const result = await test(() => run(env));
 
@@ -19,16 +19,20 @@ testCommand(deploy, 'deploy', (it) => {
     });
 
     it('updates an existing active deployment', async (run) => {
+      const mocked = mockDeployments({ active: true });
+
       await mockClasp(
         {
-          'list-deployments': mockDeployments({ activeID: 'active' }),
+          'list-deployments': mocked.code,
           redeploy: '',
         },
         async (checkArgs) => {
           const result = await test(() => run(env));
-
           assert.equal(result.error, undefined);
-          assert.deepEqual(checkArgs('redeploy'), [`-d ${DEPLOYMENT} active`]);
+
+          assert.deepEqual(checkArgs('redeploy'), [
+            `-d ${DEPLOYMENT} ${mocked.activeID}`,
+          ]);
         },
       );
     });
@@ -37,7 +41,7 @@ testCommand(deploy, 'deploy', (it) => {
       await mockClasp(
         {
           deploy: '',
-          'list-deployments': mockDeployments(),
+          'list-deployments': mockDeployments().code,
           push: '',
         },
         async (checkArgs) => {
@@ -51,9 +55,11 @@ testCommand(deploy, 'deploy', (it) => {
     });
 
     it('can open the app after deploying', async (run) => {
+      const mocked = mockDeployments({ active: true });
+
       await mockClasp(
         {
-          'list-deployments': mockDeployments({ activeID: 'active' }),
+          'list-deployments': mocked.code,
           'open-web-app': '',
           redeploy: '',
         },
@@ -61,8 +67,12 @@ testCommand(deploy, 'deploy', (it) => {
           const result = await test(() => run(env, '--open-after'));
 
           assert.equal(result.error, undefined);
-          assert.deepEqual(checkArgs('redeploy'), [`-d ${DEPLOYMENT} active`]);
-          assert.deepEqual(checkArgs('open-web-app'), ['active']);
+
+          assert.deepEqual(checkArgs('redeploy'), [
+            `-d ${DEPLOYMENT} ${mocked.activeID}`,
+          ]);
+
+          assert.deepEqual(checkArgs('open-web-app'), [mocked.activeID]);
         },
       );
     });

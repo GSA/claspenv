@@ -6,9 +6,11 @@ import open from './open.ts';
 testCommand(open, 'open', (it) => {
   withEnvironments((env, test) => {
     it('opens the active deployment', async (run) => {
+      const mocked = mockDeployments({ active: true });
+
       await mockClasp(
         {
-          'list-deployments': mockDeployments({ activeID: 'active' }),
+          'list-deployments': mocked.code,
           'open-web-app': '',
         },
         async (checkArgs) => {
@@ -17,7 +19,7 @@ testCommand(open, 'open', (it) => {
           assert.equal(result.error, undefined);
 
           assert.deepEqual(checkArgs('list-deployments'), ['']);
-          assert.deepEqual(checkArgs('open-web-app'), ['active']);
+          assert.deepEqual(checkArgs('open-web-app'), [mocked.activeID]);
         },
       );
     });
@@ -25,7 +27,7 @@ testCommand(open, 'open', (it) => {
     it('throws when no active deployment is found', async (run) => {
       await mockClasp(
         {
-          'list-deployments': mockDeployments(),
+          'list-deployments': mockDeployments().code,
           'open-web-app': '',
         },
         async (checkArgs) => {
