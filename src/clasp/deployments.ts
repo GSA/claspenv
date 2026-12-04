@@ -1,21 +1,43 @@
 import { ACTIVE_DEPLOYMENT } from '../types.ts';
+import { isRecord } from '../utils.ts';
 import { captureClaspOutput, runClasp } from './cli.ts';
+
+/**
+ * The shape of a deployment in the JSON output of list-deployments
+ */
+export type Deployment = {
+  deploymentId: string;
+  description?: string;
+};
 
 /**
  * Get the active deployment ID for the current environment
  */
 export function getActiveDeploymentID(): string | undefined {
-  const line = captureClaspOutput('list-deployments')
-    .split('\n')
-    .map((l) =>
-      l
-        .split('- ')
-        .map((f) => f.trim())
-        .filter(Boolean),
-    )
-    .find(([_, label]) => label === ACTIVE_DEPLOYMENT);
+  const output = captureClaspOutput('list-deployments', '--json');
+  const deployments: unknown = JSON.parse(output);
 
-  return line?.[0]?.split(' ')[0];
+  if (!Array.isArray(deployments)) {
+    throw new Error('Expected a JSON array of deployments');
+  }
+
+  for (const deployment of deployments as unknown[]) {
+    if (!isRecord(deployment)) {
+      continue;
+    }
+
+    const { description, deploymentId } = deployment;
+
+    if (description !== ACTIVE_DEPLOYMENT) {
+      continue;
+    } else if (typeof deploymentId !== 'string') {
+      throw new Error('Active Clasp deployment is missing a deployment ID');
+    }
+
+    return deploymentId;
+  }
+
+  return undefined;
 }
 
 /**

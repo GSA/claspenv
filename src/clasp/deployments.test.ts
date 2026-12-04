@@ -9,13 +9,19 @@ describe('clasp/deployments', () => {
         assert.equal(getActiveDeploymentID(), undefined);
       }));
 
-    it('returns the ID of the active deployment', () => {
+    it('returns the ID of the exact active deployment', () => {
       const mocked = mockDeployments({ active: true });
 
-      mockClasp({ 'list-deployments': mocked.code }, () => {
+      return mockClasp({ 'list-deployments': mocked.code }, (checkArgs) => {
         assert.equal(getActiveDeploymentID(), mocked.activeID);
+        assert.deepEqual(checkArgs('list-deployments'), ['--json']);
       });
     });
+
+    it('throws when Clasp returns malformed JSON', () =>
+      mockClasp({ 'list-deployments': "console.log('{');" }, () => {
+        assert.throws(getActiveDeploymentID, SyntaxError);
+      }));
   });
 
   describe('openDeployment', () => {
