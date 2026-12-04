@@ -14,30 +14,19 @@ export type Deployment = {
  * Get the active deployment ID for the current environment
  */
 export function getActiveDeploymentID(): string | undefined {
-  const output = captureClaspOutput('list-deployments', '--json');
-  const deployments: unknown = JSON.parse(output);
+  const deployments = JSON.parse(
+    captureClaspOutput('list-deployments', '--json'),
+  );
 
   if (!Array.isArray(deployments)) {
     throw new Error('Expected a JSON array of deployments');
   }
 
-  for (const deployment of deployments as unknown[]) {
-    if (!isRecord(deployment)) {
-      continue;
-    }
-
-    const { description, deploymentId } = deployment;
-
-    if (description !== ACTIVE_DEPLOYMENT) {
-      continue;
-    } else if (typeof deploymentId !== 'string') {
-      throw new Error('Active Clasp deployment is missing a deployment ID');
-    }
-
-    return deploymentId;
-  }
-
-  return undefined;
+  return deployments
+    .filter((d): d is Deployment => {
+      return isRecord(d) && typeof (d as Deployment).deploymentId === 'string';
+    })
+    .find((d) => d.description === ACTIVE_DEPLOYMENT)?.deploymentId;
 }
 
 /**
