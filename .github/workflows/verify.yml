@@ -22,7 +22,7 @@ jobs:
     with:
       script: check
 
-  check:
+  check-version:
     name: Check the version
     uses: ./.github/workflows/run-script.yml
     with:
