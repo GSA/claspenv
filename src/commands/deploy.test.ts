@@ -2,10 +2,51 @@ import { testCommand, withEnvironments } from '../tests/commands.ts';
 import { mockDeployments } from '../tests/deployments.ts';
 import { assert, mockClasp } from '../tests.ts';
 import { DEPLOYMENT } from '../types.ts';
-import deploy from './deploy.ts';
+import { createDeploy } from './deploy.ts';
+
+let response = 'y';
+const deploy = createDeploy(async () => response);
 
 testCommand(deploy, 'deploy', (it) => {
   withEnvironments((env, test) => {
+    if (env === 'local') {
+      it('deploys without prompting', async (run) => {
+        response = 'n';
+
+        try {
+          await mockClasp(
+            { deploy: '', 'list-deployments': mockDeployments().code },
+            async (checkArgs) => {
+              const result = await test(() => run(env));
+
+              assert.equal(result.error, undefined);
+              assert.deepEqual(checkArgs('deploy'), [`-d ${DEPLOYMENT}`]);
+            },
+          );
+        } finally {
+          response = 'y';
+        }
+      });
+    } else {
+      it('aborts if the user cancels deployment', async (run) => {
+        response = 'n';
+
+        try {
+          await mockClasp(
+            { push: '', 'list-deployments': mockDeployments().code },
+            async (checkArgs) => {
+              const result = await test(() => run(env, '--push-before'));
+
+              assert.equal(result.error, undefined);
+              assert.deepEqual(checkArgs('push'), []);
+            },
+          );
+        } finally {
+          response = 'y';
+        }
+      });
+    }
+
     it('creates a new active deployment', async (run) => {
       await mockClasp(
         { deploy: '', 'list-deployments': mockDeployments().code },
