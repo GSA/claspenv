@@ -2,7 +2,7 @@ import { ACTIVE_DEPLOYMENT } from '../types.ts';
 import { captureClaspOutput, runClasp } from './cli.ts';
 
 /**
- * Get the active deployment ID for the currently set environment
+ * Get the active deployment ID for the current environment
  */
 export function getActiveDeploymentID(): string | undefined {
   const line = captureClaspOutput('list-deployments')
