@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline';
 type PromptResponse = string | null;
 
 /**
- * The shape for a prompt function
+ * A function that returns a response to a question
  */
 export type Prompt = (question: string) => Promise<PromptResponse>;
 
@@ -33,7 +33,7 @@ export const promptUser: Prompt = (question) => {
 };
 
 /**
- * Return whether a user rejected a confirmation prompt
+ * Report whether a user rejected a confirmation prompt
  */
 export async function userRejected(
   prompt: Prompt,
