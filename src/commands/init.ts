@@ -1,7 +1,7 @@
 import { validateScriptID } from '../clasp/ids.ts';
 import { saveConfig } from '../config.ts';
 import { buildContext } from '../context.ts';
-import { type ClaspenvConfig, CORE_ENVIRONMENTS } from '../types.ts';
+import { type ClaspenvConfig, SHARED_ENVIRONMENTS } from '../types.ts';
 import { type Prompt, promptUser } from '../ui.ts';
 import { C, OperationalError } from './shared.ts';
 
@@ -23,7 +23,7 @@ export function createInit(prompt: Prompt) {
 
     console.log('Enter the script ID for each environment:\n');
 
-    for (const env of CORE_ENVIRONMENTS) {
+    for (const env of SHARED_ENVIRONMENTS) {
       const scriptID = await prompt(`${env}:`);
 
       if (scriptID === null) {

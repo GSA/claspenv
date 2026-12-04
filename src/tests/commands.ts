@@ -6,9 +6,9 @@ import { buildContext, type Context } from '../context.ts';
 import { describe, it, useTempDir } from '../tests.ts';
 import {
   type ClaspenvConfig,
-  CORE_ENVIRONMENTS,
   ENVIRONMENTS,
   type Environment,
+  SHARED_ENVIRONMENTS,
 } from '../types.ts';
 
 /**
@@ -68,7 +68,7 @@ export function withEnvironments(
   const clasp: ClaspConfig = { scriptId: 'clasp' };
   const local: ClaspenvConfig = { local: { script_id: 'local' } };
 
-  const core = CORE_ENVIRONMENTS.reduce<ClaspenvConfig>((p, e) => {
+  const shared = SHARED_ENVIRONMENTS.reduce<ClaspenvConfig>((p, e) => {
     p[e] = { script_id: e };
     return p;
   }, {});
@@ -78,7 +78,7 @@ export function withEnvironments(
       define(environment, async <T>(use: () => Promise<T>): Promise<T> => {
         const { paths } = buildContext();
 
-        saveConfig(paths.claspenvConfig, core);
+        saveConfig(paths.claspenvConfig, shared);
         saveConfig(paths.localClaspenvConfig, local);
         fs.writeFileSync(paths.claspConfig, JSON.stringify(clasp));
 
