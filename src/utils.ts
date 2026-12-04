@@ -6,6 +6,6 @@ export function isRecord(input: unknown): input is Record<string, unknown> {
     return false;
   }
 
-  const prototype: unknown = Object.getPrototypeOf(input);
+  const prototype = Object.getPrototypeOf(input);
   return prototype === Object.prototype || prototype === null;
 }
