@@ -6,6 +6,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PACKAGE } from '../src/clasp/meta.ts';
 
 const CLASP_VERSION = '3.4.1';
 
@@ -57,7 +58,7 @@ function createProject(tarball) {
     'install',
     '--save-dev',
     join(consumer, tarball),
-    `@google/clasp@${CLASP_VERSION}`,
+    `${PACKAGE}@${CLASP_VERSION}`,
   );
 
   console.log();
