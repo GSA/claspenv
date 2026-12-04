@@ -20,4 +20,21 @@ testCommand(versions, 'versions', (it) => {
       },
     );
   });
+
+  it('can use JSON output', async (run) => {
+    await mockClasp(
+      { '--version': "console.log('3.4.0');" },
+      async (checkArgs) => {
+        const result = await run('--json');
+
+        assert.equal(result.error, undefined);
+        assert.deepEqual(checkArgs('--version'), ['']);
+
+        assert.deepEqual(JSON.parse(result.stdout), {
+          clasp: '3.4.0',
+          claspenv: VERSION,
+        });
+      },
+    );
+  });
 });
