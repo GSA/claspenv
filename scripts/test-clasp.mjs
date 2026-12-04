@@ -21,6 +21,7 @@ const consumer = mkdtempSync(join(tmpdir(), 'claspenv-smoke-'));
  *
  * @param {string} cwd
  * @param {string[]} args
+ * @returns {string}
  */
 function npm(cwd, ...args) {
   return execFileSync(process.execPath, [npmPath, ...args], {
