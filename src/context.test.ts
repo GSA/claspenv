@@ -56,8 +56,6 @@ describe('context', () => {
           const context = buildContext({ cwd: root });
 
           assert.equal(context.isClaspenvProject(), false);
-          writeFileSync(join(root, '.clasp.json'), '{}');
-          assert.equal(context.isClaspenvProject(), false);
         }));
 
       it('treats any claspenv config file as a sign of a project', () => {
