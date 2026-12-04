@@ -13,7 +13,7 @@ export type ClaspConfig = {
  * Report whether a value is a clasp config
  */
 function isClaspConfig(input: unknown): input is ClaspConfig {
-  return isRecord(input) && (input as ClaspConfig).scriptId !== undefined;
+  return isRecord(input) && typeof (input as ClaspConfig).scriptId === 'string';
 }
 
 /**
