@@ -3,6 +3,9 @@ name: Run a package script
 on:
   workflow_call:
     inputs:
+      node-version:
+        type: string
+        default: "26"
       script:
         required: true
         type: string
@@ -22,11 +25,13 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .node-version
+          node-version: ${{ inputs.node-version }}
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
       - name: Run the ${{ inputs.script }} script
-        run: npm run ${{ inputs.script }}
+        env:
+          NPM_SCRIPT: ${{ inputs.script }}
+        run: npm run "$NPM_SCRIPT"
