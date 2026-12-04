@@ -30,12 +30,12 @@ jobs:
 
   test:
     name: Run tests
-    uses: ./.github/workflows/run-script.yml
+    uses: ./.github/workflows/run-tests.yml
     with:
       script: test
 
   test-clasp:
     name: Test clasp integration
-    uses: ./.github/workflows/run-script.yml
+    uses: ./.github/workflows/run-tests.yml
     with:
       script: test:clasp
