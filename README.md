@@ -37,7 +37,7 @@ You will be guided through authenticating with Google Drive to allow `clasp` to 
 
 `claspenv` supports a `dev`, `stage`, and `prod` environment, as well as a separate `local` environment that is specific to each developer. Each environment is an isolated copy of an existing Apps Script project, with a separate script ID.
 
-Before configuring `claspenv`, create two copies of the project whose script ID is stored in `.clasp.json`. The original project will be your `dev` environment, and the two copies will be `stage` and `prod`. Once you've created your three projects, get the script ID of each project from the IDs section of the Project Settings page.
+Before configuring `claspenv`, create two copies of the project whose script ID is stored in `.clasp.json`. The original project will be your `dev` environment, and the two copies will be `stage` and `prod`. Once you've created your three projects, get the script ID of each one from the IDs section of the Project Settings page.
 
 ## Configuring `claspenv`
 
