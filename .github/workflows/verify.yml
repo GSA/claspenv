@@ -33,3 +33,9 @@ jobs:
     uses: ./.github/workflows/run-script.yml
     with:
       script: test
+
+  test-clasp:
+    name: Test clasp integration
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: test:clasp
