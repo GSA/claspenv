@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "check": "tsc --noEmit",
-    "check:version": "node scripts/check-version.mjs",
+    "check:version": "node scripts/check-version.ts",
     "format": "biome check --write --linter-enabled=false",
     "lint": "biome check",
     "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",

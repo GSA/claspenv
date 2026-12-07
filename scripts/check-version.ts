@@ -1,5 +1,3 @@
-// @ts-check
-
 import { readFileSync } from 'node:fs';
 import { VERSION } from '../src/version.ts';
 
