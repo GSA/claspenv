@@ -9,6 +9,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "check": "tsc --noEmit",
+    "check:clasp-versions": "node scripts/check-clasp-versions.ts",
     "check:version": "node scripts/check-version.ts",
     "format": "biome check --write --linter-enabled=false",
     "lint": "biome check",
