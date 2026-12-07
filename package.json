@@ -38,7 +38,7 @@
     "node": ">=22.0.0"
   },
   "dependencies": {
-    "larkspur": "^1.1.0"
+    "larkspur": "1.1.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
