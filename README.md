@@ -47,16 +47,16 @@ In your existing `clasp` project, run the following command:
 npx claspenv init
 ```
 
-This will prompt you for the script IDs of the `dev`, `stage`, and `prod` projects. After providing these IDs, you'll have a `.claspenv.config.json` file with each environment's ID.
+This will prompt you for the script IDs you gathered in the previous section. After providing these IDs, you'll have a `.claspenv.config.json` file with configuration for the `dev`, `stage`, and `prod` environments.
 
 To allow each developer on the project to manage their own local environment, add `.claspenv.config.local.json` to the `.gitignore` and commit that as well.
 
 ## Configuring a Local Project
 
-The projects described in `.claspenv.config.json` are shared by all developers on the project. `claspenv` also supports a `local` environment used for your personal copy of the project. To run a local environment, first copy the `dev` version of the Apps Script project to your own Google Drive. Get its script ID, then run the following command:
+The projects described in `.claspenv.config.json` are shared by all developers on the project. `claspenv` also supports a `local` environment used for your personal copy of the project. To run a local environment, first copy the `dev` version of the Apps Script project to your own Google Drive. Next, run the following command, replacing `<id>` with the script ID for your copy of the `dev` project:
 
 ```sh
-npx claspenv init-local --script-id <id>
+npx claspenv init-local --script-id "<id>"
 ```
 
 This will create a `.claspenv.config.local.json` with the ID of your local project. If this file is not yet in `.gitignore`, add it now.
@@ -85,7 +85,7 @@ To push local changes to an environment's project, run the following command:
 npx claspenv push <environment>
 ```
 
-As with `clasp push`, this will update the project's code but preserve existing deployments.
+As with `clasp push`, this will update the project's code but preserve existing deployments. If you are pushing to any environment besides `local`, you will be prompted for confirmation.
 
 ### Deploying
 
@@ -94,6 +94,8 @@ To deploy the most recently pushed code to an environment's project, run the fol
 ```sh
 npx claspenv deploy <environment>
 ```
+
+If you are deploying to any environment besides `local`, you will be prompted for confirmation.
 
 To push your local changes and then deploy, use the `--push-before` flag:
 
@@ -115,13 +117,13 @@ npx claspenv deploy <environment> --push-before --open-after
 
 #### Deployment Details
 
-To keep user-facing URLs stable, `claspenv` uses a fixed deployment named `claspenv-active`, which will be created the first time you run `claspenv deploy <environment>`. All subsequent deployments will update that existing deployment.
+To keep user-facing URLs stable, `claspenv` uses a fixed deployment named `claspenv-active`, which will be created the first time you run `claspenv deploy <environment>`. All subsequent deployments will update the `claspenv-active` deployment.
 
 When you run `claspenv deploy <environment>`, the most recently pushed code is deployed, rather than your local code. To deploy your most recent local changes, run `claspenv deploy <environment> --push-before`.
 
 #### Deployment Version Limits
 
-Google Apps Script enforces a hard limit of 200 versions per project. Each deployment (including redeployments) creates a new version, so you will eventually reach this limit regardless of your deployment strategy. There is no way around this restriction.
+Google Apps Script enforces a hard limit of 200 versions per project. Every `claspenv deploy <environment>` command creates a new version, so you will eventually reach this limit regardless of your deployment strategy. There is no way around this restriction.
 
 When you approach or reach 200 versions, you must manually delete old versions to free up space. To do this:
 
