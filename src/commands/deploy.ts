@@ -15,9 +15,7 @@ export function createDeploy(prompt: Prompt) {
         'open-after': C.flag(
           'boolean',
           'Open the application after deploying',
-          {
-            default: false,
-          },
+          { default: false },
         ),
         'push-before': C.flag('boolean', 'Push before deploying', {
           default: false,
