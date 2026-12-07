@@ -47,7 +47,7 @@ In your existing `clasp` project, run the following command:
 npx claspenv init
 ```
 
-This will prompt you for the script IDs you gathered in the previous section. After providing these IDs, you'll have a `.claspenv.config.json` file with configuration for the `dev`, `stage`, and `prod` environments.
+This will prompt you for the script IDs you gathered in the previous section. After providing these IDs, you'll have a `.claspenv.config.json` file with configuration for the `dev`, `stage`, and `prod` environments. If you need to change the script ID for an environment, you can directly edit its `script_id` field in the config file.
 
 To allow each developer on the project to manage their own local environment, add `.claspenv.config.local.json` to the `.gitignore` and commit that as well.
 
@@ -60,6 +60,8 @@ npx claspenv init-local --script-id "<id>"
 ```
 
 This will create a `.claspenv.config.local.json` with the ID of your local project. If this file is not yet in `.gitignore`, add it now.
+
+If you need to change the ID of your local script, you can run the `init-local` command again with a new script ID.
 
 ## Usage
 
