@@ -25,6 +25,7 @@
   ],
   "author": "Anthony Peluso",
   "license": "CC0-1.0",
+  "homepage": "https://github.com/GSA/claspenv#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GSA/claspenv.git"
