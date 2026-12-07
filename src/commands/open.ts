@@ -19,7 +19,7 @@ export default scopeCommands('Open the deployed app in a browser', (env, run) =>
         }
 
         if (flags['dry-run']) {
-          console.log(`Active deployment: ${id}`);
+          console.log(id);
         } else {
           openDeployment(id);
         }
