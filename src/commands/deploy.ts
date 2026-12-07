@@ -12,14 +12,8 @@ export function createDeploy(prompt: Prompt) {
     C(
       `Deploy to ${env}`,
       {
-        'open-after': C.flag(
-          'boolean',
-          'Open the application after deploying',
-          { default: false },
-        ),
-        'push-before': C.flag('boolean', 'Push before deploying', {
-          default: false,
-        }),
+        'open-after': C.flag('boolean', 'Open the application after deploying'),
+        'push-before': C.flag('boolean', 'Push before deploying'),
       },
       async (flags) => {
         if (
