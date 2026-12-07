@@ -15,7 +15,7 @@
     "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "prepublishOnly": "npm run build",
     "test": "node --test 'src/**/*.test.ts'",
-    "test:clasp": "node scripts/test-clasp.mjs"
+    "test:clasp": "node scripts/test-clasp.ts"
   },
   "keywords": [
     "clasp",

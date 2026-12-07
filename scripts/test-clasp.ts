@@ -1,5 +1,3 @@
-// @ts-check
-
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -7,10 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PACKAGE } from '../src/clasp/meta.ts';
+import type { Versions } from '../src/commands/versions.ts';
 
 const CLASP_VERSION = '3.4.1';
 
-const npmPath = process.env.npm_execpath || '';
+const { npm_execpath: npmPath = '' } = process.env;
 assert(npmPath, 'This file must be executed via `npm run`');
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -18,12 +17,8 @@ const consumer = mkdtempSync(join(tmpdir(), 'claspenv-smoke-'));
 
 /**
  * Run an npm command
- *
- * @param {string} cwd
- * @param {string[]} args
- * @returns {string}
  */
-function npm(cwd, ...args) {
+function npm(cwd: string, ...args: string[]): string {
   return execFileSync(process.execPath, [npmPath, ...args], {
     cwd,
     encoding: 'utf8',
@@ -33,10 +28,11 @@ function npm(cwd, ...args) {
 
 /**
  * Build the claspenv package
- *
- * @returns {{ filename: string, version: string }} The packed filename and version
  */
-function packageClaspenv() {
+function packageClaspenv(): {
+  filename: string;
+  version: string;
+} {
   npm(root, 'run', 'build');
 
   const [packed] = JSON.parse(
@@ -48,10 +44,8 @@ function packageClaspenv() {
 
 /**
  * Create a consumer project
- *
- * @param {string} tarball
  */
-function createProject(tarball) {
+function createProject(tarball: string): void {
   npm(consumer, 'init', '--yes');
 
   npm(
@@ -67,10 +61,8 @@ function createProject(tarball) {
 
 /**
  * Check the installed versions of clasp tooling
- *
- * @param {string} claspenvVersion
  */
-function checkVersions(claspenvVersion) {
+function checkVersions(claspenvVersion: string) {
   const versions = npm(
     consumer,
     'exec',
@@ -83,8 +75,10 @@ function checkVersions(claspenvVersion) {
 
   const tools = JSON.parse(versions);
 
-  assert.equal(tools.clasp, CLASP_VERSION);
-  assert.equal(tools.claspenv, claspenvVersion);
+  assert.deepEqual<Versions>(tools, {
+    clasp: CLASP_VERSION,
+    claspenv: claspenvVersion,
+  });
 
   console.log(versions.trim());
 }
