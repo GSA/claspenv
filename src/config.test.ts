@@ -56,6 +56,15 @@ describe('config', () => {
         );
       }));
 
+    it('rejects valid JSON with a non-object root', () =>
+      useTempFile((file) => {
+        fs.writeFileSync(file, '[]');
+
+        assert.throws(() => loadConfig(file), {
+          message: 'Invalid configuration data: []',
+        });
+      }));
+
     it('throws on invalid JSON even when a fallback is provided', () =>
       useTempFile((file) => {
         fs.writeFileSync(file, '{');
