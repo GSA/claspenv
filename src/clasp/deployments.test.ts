@@ -18,6 +18,13 @@ describe('clasp/deployments', () => {
       });
     });
 
+    it('throws when Clasp returns JSON that is not an array', () =>
+      mockClasp({ 'list-deployments': "console.log('{}');" }, () => {
+        assert.throws(getActiveDeploymentID, {
+          message: 'Expected a JSON array of deployments',
+        });
+      }));
+
     it('throws when Clasp returns malformed JSON', () =>
       mockClasp({ 'list-deployments': "console.log('{');" }, () => {
         assert.throws(getActiveDeploymentID, SyntaxError);
