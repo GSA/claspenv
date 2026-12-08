@@ -22,6 +22,12 @@ jobs:
     with:
       script: check
 
+  check-coverage:
+    name: Check test coverage
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: test:coverage
+
   check-version:
     name: Check the version
     uses: ./.github/workflows/run-script.yml
