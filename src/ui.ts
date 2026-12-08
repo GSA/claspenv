@@ -11,26 +11,36 @@ type PromptResponse = string | null;
 export type Prompt = (question: string) => Promise<PromptResponse>;
 
 /**
- * Prompt the user for input
+ * Create a prompt for a given I/O pair
  */
-export const promptUser: Prompt = (question) => {
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
+export function createPrompt({
+  input,
+  output,
+}: {
+  input: NodeJS.ReadableStream;
+  output: NodeJS.WritableStream;
+}): Prompt {
+  return (question) => {
+    const rl = createInterface({ input, output });
 
-  return new Promise((resolve) => {
-    let response: PromptResponse = null;
+    return new Promise((resolve) => {
+      let response: PromptResponse = null;
 
-    rl.once('close', () => resolve(response));
-    rl.once('SIGINT', () => rl.close());
+      rl.once('close', () => resolve(response));
+      rl.once('SIGINT', () => rl.close());
 
-    rl.question(`${question} `, (answer) => {
-      response = answer;
-      rl.close();
+      rl.question(`${question} `, (answer) => {
+        response = answer;
+        rl.close();
+      });
     });
-  });
-};
+  };
+}
+
+export const promptUser = createPrompt({
+  input: process.stdin,
+  output: process.stdout,
+});
 
 /**
  * Report whether a user rejected a confirmation prompt

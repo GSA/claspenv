@@ -1,6 +1,37 @@
 import { spawnSync } from 'node:child_process';
+import { PassThrough } from 'node:stream';
 import { assert, describe, it } from './tests.ts';
-import { userRejected } from './ui.ts';
+import { createPrompt, userRejected } from './ui.ts';
+
+describe('createPrompt', () => {
+  it('returns the submitted answer', async () => {
+    const input = new PassThrough();
+    const output = new PassThrough();
+
+    const response = createPrompt({ input, output })('ID:');
+
+    assert.equal(output.read()?.toString(), 'ID: ');
+    input.end('test-script\n');
+    assert.equal(await response, 'test-script');
+  });
+
+  it('returns null when stdin closes before an answer', async () => {
+    const input = new PassThrough();
+    const response = createPrompt({ input, output: new PassThrough() })('ID:');
+
+    input.end();
+    assert.equal(await response, null);
+  });
+
+  it('returns null when the prompt is interrupted', async () => {
+    const input = new PassThrough();
+    const output = Object.assign(new PassThrough(), { isTTY: true });
+    const response = createPrompt({ input, output })('ID:');
+
+    input.end('\x03');
+    assert.equal(await response, null);
+  });
+});
 
 describe('promptUser', () => {
   function testPrompt(input: string): string {
