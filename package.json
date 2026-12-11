@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "description": "A command-line utility for managing Google Apps Script Project environments",
   "main": "dist/src/main.js",
-  "private": "true",
   "bin": {
     "claspenv": "dist/src/main.js"
   },
