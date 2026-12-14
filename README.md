@@ -17,13 +17,13 @@
 
 ## Installation
 
-In an existing repository for [a fully configured `clasp` project](https://github.com/google/CLASP#project-settings-file-claspjson), add `@google/clasp` and `claspenv` as development dependencies:
+In an existing repository for [a fully configured `clasp` project](https://github.com/google/CLASP#project-settings-file-claspjson), add `@google/clasp` and `claspenv-cli` as development dependencies:
 
 ```sh
-npm install --save-dev @google/clasp@3 claspenv
+npm install --save-dev @google/clasp@3 claspenv-cli
 ```
 
-While the `clasp` documentation suggests a global installation, saving `claspenv` and `clasp` as project dependencies allows every member of your team to use identical versions of these tools.
+While the `clasp` documentation suggests a global installation, saving `claspenv-cli` and `@google/clasp` as project dependencies allows every member of your team to use identical versions of these tools.
 
 If you haven't already done so, allow `clasp` to manage your Apps Script projects:
 
