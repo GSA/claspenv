@@ -13,6 +13,7 @@
     - [Deployment Details](#deployment-details)
     - [Deployment Version Limits](#deployment-version-limits)
   - [Opening Active Deployments](#opening-active-deployments)
+- [Development Tasks](#development-tasks)
 - [Feedback and Questions](#feedback-and-questions)
 
 ## Installation
@@ -143,6 +144,21 @@ To open an active deployment for an environment in your default browser, run:
 ```sh
 npx claspenv open <environment>
 ```
+
+## Development Tasks
+
+When working on the `claspenv` project itself, you can use the following package scripts during development:
+
+- `build`: Build the code for the `claspenv-cli` package that will be distributed via npm
+- `check:clasp-versions`: Verify integration with all supported `clasp` versions
+  - Before running this, create an empty Apps Script project in your account and record its script ID. Next, set the `CLASPENV_TEST_SCRIPT_ID` environment variable to that script ID and run `check:clasp-versions`.
+- `check:types`: Check types
+- `check:version`: Ensure that version metadata is consistent
+- `format`: Format the codebase
+- `lint`: Run the linter
+- `test`: Run tests
+- `test:clasp`: Test integration between `clasp` and the `claspenv-cli` package
+- `test:coverage`: Verify that test coverage remains at 100%
 
 ## Feedback and Questions
 
