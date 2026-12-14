@@ -20,7 +20,7 @@ jobs:
     name: Check types
     uses: ./.github/workflows/run-script.yml
     with:
-      script: check
+      script: check:types
 
   check-coverage:
     name: Check test coverage
