@@ -1,6 +1,6 @@
 .DS_Store
 *.orig
 /.vscode/
-/claspenv-*.tgz
+/claspenv-cli-*.tgz
 /dist/
 /node_modules/
