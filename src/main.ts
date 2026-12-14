@@ -710,7 +710,7 @@ const main = async (): Promise<void> => {
 
   // Handle version flag
   if (args['--version']) {
-    console.log('0.1.1');
+    console.log('0.1.2');
     return;
   }
 
