@@ -12,7 +12,7 @@ export type Versions = {
 
 export default C(
   'Show tool versions',
-  { json: C.flag('boolean', 'Use JSON output', { default: false }) },
+  { json: C.flag('boolean', 'Use JSON output') },
   (flags) => {
     const versions: Versions = {
       clasp: captureClaspOutput('--version').trim(),
