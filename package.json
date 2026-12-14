@@ -1,5 +1,5 @@
 {
-  "name": "claspenv",
+  "name": "claspenv-cli",
   "version": "0.1.1",
   "description": "A command-line utility for managing Google Apps Script Project environments",
   "main": "dist/src/main.js",
