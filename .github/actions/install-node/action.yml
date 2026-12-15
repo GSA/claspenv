@@ -5,7 +5,7 @@ description: Install Node and npm dependencies
 inputs:
   version:
     description: The Node version to install
-    required: true
+    default: "26"
 
 runs:
   using: composite
