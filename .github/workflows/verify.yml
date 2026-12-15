@@ -1,0 +1,53 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Check the build
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: build
+
+  check:
+    name: Check types
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: check:types
+
+  check-coverage:
+    name: Check test coverage
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: test:coverage
+
+  check-version:
+    name: Check the version
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: check:version
+
+  lint:
+    name: Lint
+    uses: ./.github/workflows/run-script.yml
+    with:
+      script: lint
+
+  test:
+    name: Run tests
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      script: test
+
+  test-clasp:
+    name: Test clasp integration
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      script: test:clasp

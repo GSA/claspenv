@@ -1,17 +1,23 @@
 {
   "name": "claspenv-cli",
   "version": "0.1.2",
-  "description": "A command-line utility for managing Google Apps Script Project environments",
-  "main": "dist/src/main.js",
+  "description": "A CLI that manages multiple environments for Google Apps Script projects using clasp",
+  "main": "dist/cli.js",
   "bin": {
-    "claspenv": "dist/src/main.js"
+    "claspenv": "dist/cli.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
+    "check:clasp-versions": "node scripts/check-clasp-versions.ts",
+    "check:types": "tsc --noEmit",
+    "check:version": "node scripts/check-version.ts",
+    "format": "biome check --write --linter-enabled=false",
+    "lint": "biome check",
+    "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "prepublishOnly": "npm run build",
-    "dev": "ts-node src/main.ts",
-    "test": "jest",
-    "test:watch": "jest --watch"
+    "test": "node --test 'src/**/*.test.ts'",
+    "test:clasp": "node scripts/test-clasp.ts",
+    "test:coverage": "node scripts/test-coverage.ts"
   },
   "keywords": [
     "clasp",
@@ -20,46 +26,36 @@
     "deployment"
   ],
   "author": "Anthony Peluso",
+  "license": "CC0-1.0",
+  "homepage": "https://github.com/GSA/claspenv#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GSA/claspenv.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GSA/claspenv/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
-    "arg": "^5.0.2",
-    "fs-extra": "^11.2.0"
+    "larkspur": "1.2.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
-    "@types/fs-extra": "^11.0.4",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^20.11.20",
-    "@typescript-eslint/eslint-plugin": "^8.54.0",
-    "@typescript-eslint/parser": "^8.54.0",
-    "eslint": "^9.39.2",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.5",
-    "globals": "^17.1.0",
-    "jest": "^30.5.2",
-    "prettier": "^3.8.1",
-    "ts-jest": "^29.4.15",
-    "ts-node": "^10.9.1",
-    "typescript": "^5.3.3",
-    "typescript-eslint": "^8.54.0"
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.0.0"
   },
-  "overrides": {
-    "@jest/reporters": {
-      "glob": "14.0.6"
-    },
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
-    },
-    "jest-config": {
-      "glob": "14.0.6"
-    },
-    "jest-runtime": {
-      "glob": "14.0.6"
-    },
-    "test-exclude": {
-      "minimatch": "11.0.8"
+  "peerDependencies": {
+    "@google/clasp": "^3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@google/clasp": {
+      "optional": true
     }
   },
   "files": [
-    "dist/**/*"
+    "dist/**/*.js"
   ]
 }
