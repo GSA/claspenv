@@ -10,7 +10,7 @@ import { VERSION } from '../src/version.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 
 /**
- * Run an npm command and returns its stdout
+ * Run an npm command and return its stdout
  */
 function npm(cwd: string, args: string[]): string {
   return execFileSync('npm', args, {
