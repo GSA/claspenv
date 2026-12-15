@@ -1,11 +1,8 @@
 name: Release
 
-# on:
-#   release:
-#     types: [released]
-
 on:
-  pull_request:
+  release:
+    types: [released]
 
 permissions:
   contents: read
@@ -48,7 +45,7 @@ jobs:
     name: Publish claspenv-cli
     needs: prepare
     runs-on: ubuntu-latest
-    # environment: release
+    environment: release
     permissions:
       id-token: write
     steps:
@@ -65,8 +62,8 @@ jobs:
           artifact-ids: ${{ needs.prepare.outputs.artifact-id }}
           path: ${{ runner.temp }}/npm-package
 
-      # - name: Stage the release
-      #   working-directory: ${{ steps.download.outputs.download-path }}
-      #   env:
-      #     TARBALL_NAME: ${{ needs.prepare.outputs.tarball-name }}
-      #   run: npm stage publish "./$TARBALL_NAME" --provenance --access public
+      - name: Stage the release
+        working-directory: ${{ steps.download.outputs.download-path }}
+        env:
+          TARBALL_NAME: ${{ needs.prepare.outputs.tarball-name }}
+        run: npm stage publish "./$TARBALL_NAME" --provenance --access public
