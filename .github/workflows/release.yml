@@ -44,6 +44,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    name: Publish claspenv-cli
     needs: prepare
     runs-on: ubuntu-latest
     environment: release
