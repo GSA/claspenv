@@ -18,5 +18,5 @@ To publish a new version of `claspenv`, take the following steps:
 10. Pull the latest from `main` and tag the HEAD commit: `git tag v<version>`
 11. Push the release tag: `git push origin v<version>`
 12. [Create a GitHub Release](https://github.com/GSA/claspenv/releases/new) from the version tag (`v<version>`), using the tag as the title and the text from `CHANGELOG.md` as the release notes.
-13. [Approve the Release workflow](https://github.com/GSA/claspenv/actions/workflows/release.yml) and wait for it to complete, which will create a staged `claspenv-cli` package in npm.
+13. [Approve the Release workflow](https://github.com/GSA/claspenv/actions/workflows/release.yml) and wait for it to complete, which will create a staged `claspenv-cli` package on npm.
 14. Approve the staged package [on npm](https://www.npmjs.com/).
