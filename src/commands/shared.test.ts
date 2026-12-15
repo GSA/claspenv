@@ -3,8 +3,41 @@ import { getScriptID } from '../clasp/config.ts';
 import { saveConfig } from '../config.ts';
 import { buildContext } from '../context.ts';
 import { testCommand, withEnvironments } from '../tests/commands.ts';
-import { assert } from '../tests.ts';
-import { C, scopeCommands } from './shared.ts';
+import { assert, describe, it } from '../tests.ts';
+import { actionRejected, C, scopeCommands } from './shared.ts';
+
+describe('actionRejected', () => {
+  it('allows local actions without prompting', async () => {
+    const rejected = await actionRejected(
+      async () => assert.fail('Local actions should skip confirmation'),
+      'local',
+      'deploy',
+    );
+
+    assert.equal(rejected, false);
+  });
+
+  it('prompts for confirmation in a non-local environment', async () => {
+    const rejected = await actionRejected(
+      async (question) => {
+        assert.equal(
+          question,
+          'Are you sure you want to deploy to prod? (y/N):',
+        );
+
+        return 'y';
+      },
+      'prod',
+      'deploy',
+    );
+
+    assert.equal(rejected, false);
+  });
+
+  it('rejects a declined action', async () => {
+    assert.equal(await actionRejected(async () => 'n', 'stage', 'push'), true);
+  });
+});
 
 const scoped = scopeCommands('Check the active script ID', (env, run) =>
   C(`Check the ${env} script ID`, () =>

@@ -7,8 +7,28 @@ import C, {
 import { withScriptID } from '../clasp/config.ts';
 import { buildContext } from '../context.ts';
 import { ENVIRONMENTS, type Environment } from '../types.ts';
+import { type Prompt, userRejected } from '../ui.ts';
 
 export { C, OperationalError };
+
+/**
+ * Prompt the user to confirm an environment-specific action
+ *
+ * No prompt will be shown for an action taken against a local environment.
+ */
+export async function actionRejected(
+  prompt: Prompt,
+  env: Environment,
+  action: string,
+): Promise<boolean> {
+  return (
+    env !== 'local' &&
+    (await userRejected(
+      prompt,
+      `Are you sure you want to ${action} to ${env}?`,
+    ))
+  );
+}
 
 /**
  * Define a group of commands scoped by environment
