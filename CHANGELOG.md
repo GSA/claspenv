@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.1] (2026-12-15)
+
+### Changes
+
+- Don't prompt for confirmation when running `push local` ([#8])
+
 ## [0.2.0] (2026-12-15)
 
 ### Development
@@ -22,6 +28,7 @@ All notable changes to this project will be documented in this file.
 
 [0.1.2]: https://github.com/GSA/claspenv/releases/tag/v0.1.2
 [0.2.0]: https://github.com/GSA/claspenv/compare/v0.1.2..v0.2.0
+[0.2.1]: https://github.com/GSA/claspenv/compare/v0.0.0..v0.2.1
 
 <!-- PRs -->
 
@@ -29,3 +36,4 @@ All notable changes to this project will be documented in this file.
 [#3]: https://github.com/GSA/claspenv/pull/3
 [#5]: https://github.com/GSA/claspenv/pull/5
 [#6]: https://github.com/GSA/claspenv/pull/6
+[#8]: https://github.com/GSA/claspenv/pull/8

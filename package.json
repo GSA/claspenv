@@ -1,6 +1,6 @@
 {
   "name": "claspenv-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A CLI that manages multiple environments for Google Apps Script projects using clasp",
   "main": "dist/cli.js",
   "bin": {
