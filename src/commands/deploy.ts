@@ -1,8 +1,8 @@
 import { runClasp } from '../clasp/cli.ts';
 import { getActiveDeploymentID, openDeployment } from '../clasp/deployments.ts';
 import { ACTIVE_DEPLOYMENT } from '../types.ts';
-import { type Prompt, promptUser, userRejected } from '../ui.ts';
-import { C, scopeCommands } from './shared.ts';
+import { type Prompt, promptUser } from '../ui.ts';
+import { actionRejected, C, scopeCommands } from './shared.ts';
 
 /**
  * Create a deploy command
@@ -16,13 +16,7 @@ export function createDeploy(prompt: Prompt) {
         'push-before': C.flag('boolean', 'Push before deploying'),
       },
       async (flags) => {
-        if (
-          env !== 'local' &&
-          (await userRejected(
-            prompt,
-            `Are you sure you want to deploy to ${env}?`,
-          ))
-        ) {
+        if (await actionRejected(prompt, env, 'deploy')) {
           return;
         }
 
