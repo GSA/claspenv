@@ -1,0 +1,21 @@
+name: Install Node
+
+description: Install Node and npm dependencies
+
+inputs:
+  version:
+    description: The Node version to install
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        cache: npm
+        node-version: ${{ inputs.version }}
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
